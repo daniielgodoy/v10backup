@@ -1,0 +1,538 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+  --navbar-height: 64px;
+  --bg: #0e1117;
+  --card: #1a1f27;
+  --div: #2b3342;
+  --txt: #e4e4e4;
+  --acc: #4db3ff;
+}
+
+/* ===== NAVBAR (única para o site) ===== */
+.navbar{
+  position: fixed; inset: 0 0 auto 0;
+  height: var(--navbar-height);
+  background: #121417;
+  border-bottom: 1px solid #24282e;
+  box-shadow: 0 1px 4px rgba(0,0,0,.3);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 1000;
+  font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.nav-left{ display:flex; align-items:center; gap:10px; }
+.nav-left .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; }
+.navbar .logo{
+  height: 38px; width:auto; object-fit: contain;
+  filter: drop-shadow(0 0 4px rgba(100,150,255,.25));
+}
+
+.nav-center{
+  list-style:none; display:flex; align-items:center; gap:26px;
+  margin:0; padding:0; justify-self:center;
+}
+.nav-center li{ position:relative; }
+.nav-center a{
+  color: #ccc; text-decoration:none; font-weight:500; font-size:.98rem;
+  transition: color .2s ease;
+}
+.nav-center a:hover{ color: var(--acc); }
+
+/* ativo */
+.nav-center li.active > a{
+  color: var(--acc); font-weight:600;
+}
+.nav-center li.active::after{
+  content:""; position:absolute; left:0; right:0; bottom:-12px; height:2px;
+  background: linear-gradient(90deg, #79a9ff, #5ec3ff);
+  border-radius:2px; box-shadow:0 0 6px rgba(120,180,255,.45);
+}
+
+/* brilho hover */
+.nav-center li:hover::after{
+  content:""; position:absolute; left:20%; right:20%; bottom:-12px; height:2px;
+  background: radial-gradient(circle, #79a9ff 0%, transparent 70%);
+  border-radius:4px; opacity:.6;
+}
+
+.nav-right{
+  justify-self:end; display:flex; align-items:center; gap:10px;
+}
+.icon-btn{
+  background: transparent; border: 1px solid #2e343d; color:#bbb;
+  width:38px; height:38px; border-radius:10px; display:grid; place-items:center;
+  cursor:pointer; transition: .2s;
+}
+.icon-btn:hover{ color:#79a9ff; border-color:#3a4760; transform: translateY(-1px); }
+
+/* ===== Layout global: elimina JS de "ajustar margem" ===== */
+body{
+  background: var(--bg);
+  color: var(--txt);
+  padding-top: var(--navbar-height); /* empurra o conteúdo pra baixo da navbar */
+}
+
+/* Páginas com wrappers já existentes */
+.os-page, .clientes-page, .content{
+  /* apenas garante respiro abaixo da navbar unificada */
+  padding-top: 20px;
+}
+
+/* 🔹 NOVO: impedir scroll ao abrir sidebar mobile */
+body.no-scroll{
+  overflow: hidden;
+}
+
+/* ===== 🔹 MOBILE NAV / SIDEBAR ===== */
+
+/* botão hamburguer: escondido no desktop, aparece apenas no mobile */
+.mobile-menu-toggle{
+  display:none; /* será ligado no @media */
+}
+
+/* Overlay escuro atrás da sidebar */
+.mobile-sidebar-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  z-index: 950;
+  opacity:0;
+  visibility:hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+.mobile-sidebar-overlay.open{
+  opacity:1;
+  visibility:visible;
+}
+
+/* Container da sidebar */
+.mobile-sidebar{
+  position:fixed;
+  inset:0 auto 0 0; /* encostada na esquerda */
+  width:260px;
+  max-width:80%;
+  background:#0b0d11;
+  box-shadow:2px 0 16px rgba(0,0,0,.7);
+  z-index: 960;
+  transform: translateX(-100%);
+  transition: transform .25s ease;
+  display:flex;
+  flex-direction:column;
+  padding:14px 12px 16px;
+}
+
+.mobile-sidebar.open{
+  transform: translateX(0);
+}
+
+/* Cabeçalho da sidebar */
+.mobile-sidebar-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+  padding-bottom:10px;
+  border-bottom:1px solid #24282e;
+}
+
+.mobile-sidebar-brand{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:600;
+  font-size:.95rem;
+  color:#e5e7eb;
+}
+
+.mobile-sidebar-brand .logo{
+  height:32px;
+  filter: drop-shadow(0 0 3px rgba(100,150,255,.3));
+}
+
+/* Menu interno da sidebar */
+.mobile-sidebar-menu{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.mobile-sidebar-menu li{
+  border-radius:8px;
+}
+
+.mobile-sidebar-menu a{
+  display:block;
+  padding:9px 10px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:.95rem;
+  color:#d1d5db;
+}
+
+.mobile-sidebar-menu li.active > a{
+  background:linear-gradient(90deg, rgba(76,166,255,.16), rgba(76,166,255,.02));
+  color:#4db3ff;
+  font-weight:600;
+}
+
+.mobile-sidebar-menu a:hover{
+  background:#181c23;
+  color:#ffffff;
+}
+
+/* Rodapé da sidebar (atalhos) */
+.mobile-sidebar-footer{
+  margin-top:auto;
+  padding-top:12px;
+  border-top:1px solid #24282e;
+  display:flex;
+  gap:8px;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 900px){
+  .nav-center{ gap:16px; }
+  .nav-center a{ font-size:.92rem; }
+  .navbar{ grid-template-columns: auto 1fr auto; }
+}
+/* 🔹 Somente MOBILE MESMO */
+@media (max-width: 768px){
+  /* esconde o menu central e mostra o hamburguer */
+  .nav-center{
+    display:none;
+  }
+  .mobile-menu-toggle{
+    display:inline-grid;
+  }
+
+  /* some com o logout de cima no mobile */
+  #btnLogout{
+    display:none !important;
+  }
+}
+
+/* em telas maiores, some com a sidebar/overlay/hamburguer se quiser reforçar */
+@media (min-width: 769px){
+  .mobile-sidebar,
+  .mobile-sidebar-overlay,
+  .mobile-menu-toggle{
+    display:none !important;
+  }
+}
+
+
+/* === LIGHT THEME === */
+html[data-theme="light"] {
+  --bg: #f3f5f9;
+  --card: #f8f9fc;
+  --div: rgba(15,23,42,.12);
+  --txt: #0f172a;
+  --acc: #2b68ff;
+}
+html[data-theme="light"] .navbar{
+  background: #ffffff;        /* navbar um pouco mais branca p/ contraste */
+  border-bottom:1px solid var(--div);
+  box-shadow: 0 1px 10px rgba(2,6,23,.08);
+}
+html[data-theme="light"] .nav-center a{ color:#334155; }
+html[data-theme="light"] .nav-center a:hover{ color: var(--acc); }
+html[data-theme="light"] .icon-btn{ color:#334155; border-color: var(--div); }
+html[data-theme="light"] body{ background: var(--bg); color: var(--txt); }
+
+/* 🔹 Ajustes de tema para sidebar em modo claro */
+html[data-theme="light"] .mobile-sidebar{
+  background:#ffffff;
+  box-shadow:2px 0 16px rgba(15,23,42,.22);
+}
+html[data-theme="light"] .mobile-sidebar-header,
+html[data-theme="light"] .mobile-sidebar-footer{
+  border-color: rgba(148,163,184,.6);
+}
+html[data-theme="light"] .mobile-sidebar-menu a{
+  color:#1f2933;
+}
+html[data-theme="light"] .mobile-sidebar-menu li.active > a{
+  background:linear-gradient(90deg, rgba(37,99,235,.14), rgba(37,99,235,.02));
+  color:#1d4ed8;
+}
+html[data-theme="light"] .mobile-sidebar-menu a:hover{
+  background:#e5e7eb;
+  color:#111827;
+}
+
+/* 🔹 Esconde o logout de cima apenas em dispositivos mobile reais */
+html.is-mobile #btnLogout{
+  display: none !important;
+}
+/* ==== NOTIFICAÇÕES (novo) ==== */
+.notif{ position:relative; display:inline-flex; }
+.notif-btn{ position:relative; }
+
+.notif-badge{
+  position:absolute;
+  top:-4px; right:-4px;
+  min-width:18px; height:18px;
+  padding:0 5px;
+  border-radius:999px;
+  font-size:11px; font-weight:700;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:#ff4d6d; color:#fff;
+  border:2px solid var(--navbar-bg, #1b1f25);
+}
+
+.notif-dd{
+  position:absolute;
+  right:0; top:calc(100% + 8px);
+  width:min(360px, 92vw);
+  background:var(--card, #232832);
+  border:1px solid var(--div, #2e343d);
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  z-index:999;
+  display:none; overflow:hidden;
+}
+.notif-dd.open{ display:block; animation: notifPop .12s ease-out; }
+@keyframes notifPop{
+  from{ transform:translateY(-6px); opacity:0;}
+  to{ transform:translateY(0); opacity:1;}
+}
+
+.notif-dd-head, .notif-dd-foot{
+  padding:10px 12px;
+  background:var(--card-2, #1f2329);
+  display:flex; align-items:center; justify-content:space-between;
+  border-bottom:1px solid var(--div, #2e343d);
+}
+.notif-dd-foot{
+  border-top:1px solid var(--div, #2e343d);
+  border-bottom:0;
+}
+
+.notif-dd-head .link{
+  background:none; border:0; color:var(--accent,#4db3ff);
+  font-size:12px; cursor:pointer; padding:4px 6px;
+}
+
+.notif-list{ max-height:420px; overflow:auto; }
+
+.notif-empty{
+  padding:16px; text-align:center;
+  color:var(--muted,#9aa3ad); font-size:13px;
+}
+
+.notif-item{
+  display:block; padding:10px 12px; text-decoration:none;
+  border-bottom:1px solid var(--div, #2e343d);
+  color:var(--text,#e0e0e0);
+}
+.notif-item:last-child{ border-bottom:0; }
+.notif-item:hover{ background:rgba(255,255,255,.04); }
+.notif-item.unread .notif-title{ font-weight:700; }
+
+.notif-title{ font-size:14px; line-height:1.2; margin-bottom:2px; }
+.notif-body{ font-size:12px; color:var(--muted,#aab2bd); }
+.notif-time{ font-size:11px; color:var(--muted,#7f8894); margin-top:4px; }
+
+.notif-seeall{
+  color:var(--accent,#4db3ff);
+  text-decoration:none; font-size:13px;
+}
+.notif-seeall:hover{ text-decoration:underline; }
+/* =========================================================
+   NOTIFICAÇÕES — LIGHT THEME (completo)
+   Cole este bloco AO FINAL do CSS
+   ========================================================= */
+html[data-theme="light"] .notif-badge{
+  /* borda do badge tem que bater com navbar clara */
+  border-color:#ffffff;
+  box-shadow:0 2px 6px rgba(2,6,23,.12);
+}
+
+html[data-theme="light"] .notif-dd{
+  background:#ffffff;
+  border:1px solid rgba(15,23,42,.12);
+  box-shadow:0 12px 28px rgba(2,6,23,.12);
+}
+
+html[data-theme="light"] .notif-dd-head,
+html[data-theme="light"] .notif-dd-foot{
+  background:#f8fafc; /* levemente cinza pra separar */
+  border-color:rgba(15,23,42,.10);
+  color:#0f172a;
+}
+
+html[data-theme="light"] .notif-dd-head span{
+  color:#0f172a;
+  font-weight:600;
+}
+
+html[data-theme="light"] .notif-dd-head .link{
+  color:var(--acc);
+  font-weight:600;
+}
+html[data-theme="light"] .notif-dd-head .link:hover{
+  text-decoration:underline;
+}
+
+html[data-theme="light"] .notif-empty{
+  color:#64748b;
+}
+
+html[data-theme="light"] .notif-item{
+  color:#0f172a;
+  border-bottom:1px solid rgba(15,23,42,.08);
+  background:#ffffff;
+  transition: background .15s ease;
+}
+
+/* hover claro sem “lavar” o texto */
+html[data-theme="light"] .notif-item:hover{
+  background:#f1f5f9;
+}
+
+/* Unread mais evidente no claro */
+html[data-theme="light"] .notif-item.unread{
+  background:#eef2ff;              /* leve azul */
+  position:relative;
+}
+html[data-theme="light"] .notif-item.unread::before{
+  content:"";
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:3px;
+  background:var(--acc);
+  border-radius:3px 0 0 3px;
+}
+
+html[data-theme="light"] .notif-title{
+  color:#0f172a;
+}
+html[data-theme="light"] .notif-item.unread .notif-title{
+  font-weight:700;
+}
+
+html[data-theme="light"] .notif-body{
+  color:#475569;  /* muted */
+}
+
+html[data-theme="light"] .notif-time{
+  color:#64748b;  /* muted mais fraco */
+}
+
+/* link “ver todas” no claro */
+html[data-theme="light"] .notif-seeall{
+  color:var(--acc);
+  font-weight:600;
+}
+html[data-theme="light"] .notif-seeall:hover{
+  text-decoration:underline;
+}
+
+/* Scrollbar da lista no claro (opcional mas deixa bonito) */
+html[data-theme="light"] .notif-list::-webkit-scrollbar{
+  width:10px;
+}
+html[data-theme="light"] .notif-list::-webkit-scrollbar-track{
+  background:#f1f5f9;
+}
+html[data-theme="light"] .notif-list::-webkit-scrollbar-thumb{
+  background:#cbd5e1;
+  border-radius:999px;
+}
+html[data-theme="light"] .notif-list::-webkit-scrollbar-thumb:hover{
+  background:#94a3b8;
+}
+/* =========================================================
+   NOTIFICAÇÕES — MOBILE (dark + light)
+   Cole este bloco AO FINAL do CSS
+   ========================================================= */
+@media (max-width: 768px){
+
+  /* Dropdown vira “painel” fixo abaixo da navbar */
+  .notif-dd{
+    position: fixed;
+    top: calc(var(--navbar-height) + 8px);
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: none;
+
+    border-radius: 14px;
+    max-height: calc(100vh - var(--navbar-height) - 16px);
+    box-shadow: 0 14px 40px rgba(0,0,0,.55);
+  }
+
+  /* Cabeçalho e rodapé “grudam” ao rolar */
+  .notif-dd-head{
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .notif-dd-foot{
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+
+  /* Lista ocupa o espaço restante */
+  .notif-list{
+    max-height: calc(100vh - var(--navbar-height) - 140px);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Itens mais “clicáveis” */
+  .notif-item{
+    padding: 14px 14px;
+  }
+
+  .notif-title{
+    font-size: 15px;
+    line-height: 1.25;
+  }
+  .notif-body{
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .notif-time{
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  /* Empty state centralizado/visível */
+  .notif-empty{
+    padding: 22px 16px;
+    font-size: 14px;
+  }
+
+  /* Botão “marcar todas” maior no toque */
+  .notif-dd-head .link{
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+
+  /* “Ver todas” com área de toque boa */
+  .notif-seeall{
+    display: inline-block;
+    padding: 6px 0;
+    font-size: 14px;
+  }
+}
+
+/* Ajustes finos do LIGHT no mobile (só se quiser reforçar contraste) */
+@media (max-width: 768px){
+  html[data-theme="light"] .notif-dd{
+    box-shadow: 0 12px 32px rgba(2,6,23,.14);
+  }
+  html[data-theme="light"] .notif-item:hover{
+    background:#eaf0f8;
+  }
+}

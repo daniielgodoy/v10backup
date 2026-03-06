@@ -1,0 +1,1 @@
+[15:12:22] CMD: python "C:\WINDOWS\TEMP/gerar_2228.py" "C:\WINDOWS\TEMP/dados_2228_1765980742.json" 2>&1 | RET: 1 | OUT: 'python' n∆o Ç reconhecido como um comando interno // ou externo, um programa oper†vel ou um arquivo em lotes.

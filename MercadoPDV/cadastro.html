@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>V10 • PDV Mobile</title>
+    <script src="https://unpkg.com/@zxing/library@latest"></script>
+    <style>
+        :root {
+            --col-bg: #0d568c;
+            --col-white: #ffffff;
+            --col-soft: #f0f4f8;
+            --col-text-dark: #333333;
+            --col-success: #2e7d32;
+            --col-border: #cccccc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--col-soft);
+            color: var(--col-text-dark);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Cabeçalho */
+        .header {
+            background-color: var(--col-bg);
+            color: var(--col-white);
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        .header-brand { display: flex; align-items: center; gap: 10px; }
+        .header-brand img { height: 35px; border-radius: 5px; }
+
+        /* Câmera e Controles Avançados */
+        .scanner-section {
+            background: #111;
+            display: flex;
+            flex-direction: column;
+        }
+        .scannerFrame {
+            position: relative;
+            width: 100%;
+            background: #000;
+            overflow: hidden;
+            max-height: 35vh;
+            display: flex;
+            justify-content: center;
+        }
+        #preview {
+            width: 100%;
+            height: 35vh;
+            object-fit: cover;
+            background: #000;
+        }
+        
+        /* Mira do Scanner */
+        .overlay {
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .scanBox {
+            width: min(70vw, 350px);
+            height: min(20vh, 150px);
+            border: 2px solid rgba(255,255,255,0.75);
+            border-radius: 10px;
+            box-shadow: 0 0 0 9999px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .scanLine {
+            position: absolute;
+            left: 10px; right: 10px; top: 50%;
+            height: 2px;
+            background: rgba(29,122,252,0.9);
+            box-shadow: 0 0 8px rgba(29,122,252,0.7);
+            transform: translateY(-50%);
+            animation: sweep 1.4s ease-in-out infinite alternate;
+        }
+        @keyframes sweep {
+            from { top: 20%; opacity: 0.5; }
+            to { top: 80%; opacity: 1; }
+        }
+
+        /* Controles de Câmera (Foco, Zoom, Flash) */
+        .cam-controls {
+            padding: 8px 15px;
+            background: #222;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.85rem;
+            align-items: center;
+        }
+        .cam-controls button {
+            background: #333; color: white; border: 1px solid #555;
+            padding: 5px 10px; border-radius: 4px; cursor: pointer;
+        }
+        .cam-controls button.active-btn { background: var(--col-bg); border-color: #666; }
+        .control-group { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 120px; }
+        .control-group input[type="range"] { flex: 1; }
+
+        /* Input Manual */
+        .manual-input-wrapper {
+            padding: 10px 15px;
+            background: var(--col-white);
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .manual-input-wrapper input {
+            flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem;
+        }
+        .manual-input-wrapper button {
+            background: var(--col-bg); color: white; border: none; padding: 10px 20px;
+            border-radius: 5px; font-weight: bold;
+        }
+
+        /* Painel Produto Atual */
+        .current-item-panel {
+            background: var(--col-white);
+            padding: 8px 15px;
+            text-align: center;
+            border-bottom: 2px solid #ddd;
+            min-height: 50px;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .current-item-name { font-size: 1rem; font-weight: bold; }
+        .current-item-price { font-size: 1.2rem; color: var(--col-bg); font-weight: bold; }
+
+        /* Carrinho */
+        .cart-container {
+            flex: 1; overflow-y: auto; padding: 10px 15px; background: var(--col-soft);
+        }
+        .cart-item {
+            background: var(--col-white); padding: 12px; border-radius: 8px;
+            margin-bottom: 8px; display: flex; justify-content: space-between;
+            align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid var(--col-bg);
+        }
+        .cart-item-info { display: flex; flex-direction: column; }
+        .cart-item-title { font-weight: bold; font-size: 0.95rem; }
+        .cart-item-qty { font-size: 0.85rem; color: #666; }
+        .cart-item-total { font-weight: bold; font-size: 1.1rem; }
+
+        /* Barra Inferior (Total e Pagar) */
+        .bottom-bar {
+            background: var(--col-white); padding: 15px; box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: flex; justify-content: space-between; align-items: center; z-index: 10;
+        }
+        .total-area { display: flex; flex-direction: column; }
+        .total-label { font-size: 0.9rem; color: #666; font-weight: bold; }
+        .total-value { font-size: 1.6rem; font-weight: bold; color: var(--col-success); }
+        .btn-pay {
+            background-color: var(--col-bg); color: white; border: none; padding: 15px 25px;
+            font-size: 1.2rem; font-weight: bold; border-radius: 8px; width: 45%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-brand">
+            <img src="caminho_para_o_mascote.png" alt="Mascote V10" id="mascote-v10">
+            <span>V10 PDV</span>
+        </div>
+        <button onclick="startCamera()" style="background:transparent; border:1px solid white; color:white; padding:5px 10px; border-radius:4px;">Ligar Câmera</button>
+    </div>
+
+    <div class="scanner-section">
+        <div class="scannerFrame">
+            <video id="preview" muted playsinline autoplay></video>
+            <div class="overlay">
+                <div class="scanBox"><div class="scanLine"></div></div>
+            </div>
+        </div>
+        
+        <div class="cam-controls" id="camCtl" style="display: none;">
+            <button id="btnTorch" style="display:none;">🔦 Flash</button>
+            <button id="btnRefocus">🎯 Refocar</button>
+            <div class="control-group" id="zoomGroup" style="display:none;">
+                <label>Zoom</label>
+                <input id="zoomCtl" type="range" min="1" max="1" step="0.1" value="1">
+            </div>
+        </div>
+    </div>
+
+    <div class="manual-input-wrapper">
+        <input type="number" id="manual-code" placeholder="Código de barras manual..." onkeypress="if(event.key === 'Enter') checkManualCode()">
+        <button onclick="checkManualCode()">Add</button>
+    </div>
+
+    <div class="current-item-panel">
+        <div class="current-item-name" id="current-name" style="color:#666;">Aguardando produto...</div>
+        <div class="current-item-price" id="current-price">R$ 0,00</div>
+    </div>
+
+    <div class="cart-container" id="cart-list"></div>
+
+    <div class="bottom-bar">
+        <div class="total-area">
+            <span class="total-label">TOTAL COMPRA</span>
+            <span class="total-value" id="final-total">R$ 0,00</span>
+        </div>
+        <button class="btn-pay" onclick="abrirPagamento()">Finalizar</button>
+    </div>
+
+    <script>
+        // =========================
+        // Lógica do PDV (Carrinho)
+        // =========================
+        let cart = [];
+
+        function checkManualCode() {
+            const input = document.getElementById("manual-code");
+            if(input.value.trim() !== "") {
+                fetchProduct(input.value.trim());
+                input.value = "";
+            }
+        }
+
+        function fetchProduct(barcode) {
+            // Vibra ao ler
+            if (navigator.vibrate) navigator.vibrate(80);
+            
+            document.getElementById('current-name').innerText = "Buscando...";
+
+            // API PHP
+            fetch(`api.php?action=get_product&barcode=${barcode}`)
+                .then(response => response.json())
+                .then(data => {
+                    if(data.success) {
+                        addProductToCart(data.product);
+                    } else {
+                        document.getElementById('current-name').innerText = "❌ Produto não encontrado";
+                        document.getElementById('current-price').innerText = barcode;
+                        if (navigator.vibrate) navigator.vibrate([200, 100, 200]); // Vibração de erro
+                    }
+                })
+                .catch(error => {
+                    console.error('Erro na API:', error);
+                    document.getElementById('current-name').innerText = "Erro de conexão";
+                });
+        }
+
+        function addProductToCart(product) {
+            const price = parseFloat(product.price);
+            
+            // Atualiza painel do meio
+            document.getElementById('current-name').innerText = product.name;
+            document.getElementById('current-price').innerText = `R$ ${price.toFixed(2).replace('.', ',')}`;
+
+            // Adiciona ou soma qtd no carrinho
+            let existingItem = cart.find(i => i.barcode === product.barcode);
+            if(existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    barcode: product.barcode,
+                    name: product.name,
+                    price: price,
+                    qty: 1
+                });
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cart-list');
+            list.innerHTML = "";
+            let total = 0;
+
+            [...cart].reverse().forEach((item) => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <span class="cart-item-title">${item.name}</span>
+                            <span class="cart-item-qty">${item.qty} UN x R$ ${item.price.toFixed(2).replace('.', ',')}</span>
+                        </div>
+                        <div class="cart-item-total">R$ ${itemTotal.toFixed(2).replace('.', ',')}</div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('final-total').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+            list.scrollTop = 0;
+        }
+
+        function abrirPagamento() {
+            if(cart.length === 0) { alert("O carrinho está vazio!"); return; }
+            alert("Modal de Pagamento: Dinheiro, PIX, Cartão.\nAqui faremos o INSERT na tabela sales!");
+        }
+
+        // =========================
+        // Lógica da Câmera (ZXing Avançado)
+        // =========================
+        const codeReader = new ZXing.BrowserMultiFormatReader();
+        const video = document.getElementById("preview");
+        
+        let cameraStarted = false;
+        let lastCode = "";
+        let lastReadAt = 0;
+        let activeTrack = null;
+        let afPulseTimer = null;
+
+        async function startCamera() {
+            if (cameraStarted) return;
+            
+            try {
+                const constraints = {
+                    video: {
+                        facingMode: { ideal: "environment" },
+                        width: { ideal: 1920 },
+                        height: { ideal: 1080 },
+                        advanced: [
+                            { focusMode: "continuous" },
+                            { exposureMode: "continuous" },
+                            { whiteBalanceMode: "continuous" }
+                        ]
+                    },
+                    audio: false
+                };
+
+                cameraStarted = true;
+                document.getElementById('current-name').innerText = "Câmera iniciada. Escaneie um item.";
+
+                await codeReader.decodeFromConstraints(
+                    constraints,
+                    video,
+                    (result, err) => {
+                        if (!result) return;
+
+                        const code = result.getText();
+                        const now = Date.now();
+
+                        // Anti-duplicação (1.5 segundos de intervalo para o mesmo código)
+                        if (code === lastCode && (now - lastReadAt) < 1500) return;
+                        lastCode = code;
+                        lastReadAt = now;
+
+                        fetchProduct(code);
+                    }
+                );
+
+                await setupBetterFocusControls();
+                startAutofocusPulse();
+                tryEnableTorch();
+
+            } catch (e) {
+                cameraStarted = false;
+                document.getElementById('current-name').innerText = "Erro ao ligar câmera. Use HTTPS.";
+                console.error(e);
+            }
+        }
+
+        // Controles de Foco, Zoom e Flash
+        async function setupBetterFocusControls() {
+            try {
+                const stream = video.srcObject;
+                if (!stream) return;
+                const track = stream.getVideoTracks()[0];
+                if (!track) return;
+
+                activeTrack = track;
+                const caps = track.getCapabilities?.() || {};
+                const settings = track.getSettings?.() || {};
+
+                let hasAnyCtl = false;
+
+                // Zoom
+                if (caps.zoom) {
+                    hasAnyCtl = true;
+                    document.getElementById("zoomGroup").style.display = "flex";
+                    const zoomCtl = document.getElementById("zoomCtl");
+                    zoomCtl.min = caps.zoom.min ?? 1;
+                    zoomCtl.max = caps.zoom.max ?? 1;
+                    zoomCtl.step = caps.zoom.step ?? 0.1;
+                    zoomCtl.value = settings.zoom ?? Number(zoomCtl.min);
+
+                    zoomCtl.oninput = async () => {
+                        try { await track.applyConstraints({ advanced: [{ zoom: Number(zoomCtl.value) }] }); } catch{}
+                    };
+                }
+
+                // Refoco Manual
+                document.getElementById("btnRefocus").onclick = async () => {
+                    try {
+                        const adv3 = [];
+                        if (caps.focusMode?.includes?.("single-shot")) adv3.push({ focusMode:"single-shot" });
+                        else if (caps.focusMode?.includes?.("continuous")) adv3.push({ focusMode:"continuous" });
+                        if (adv3.length) await track.applyConstraints({ advanced: adv3 });
+                    } catch{}
+                };
+
+                // Tocar no vídeo para refocar
+                video.addEventListener("click", async () => {
+                    try {
+                        if (!activeTrack) return;
+                        const advTap = [];
+                        if (caps.focusMode?.includes?.("single-shot")) advTap.push({ focusMode:"single-shot" });
+                        else if (caps.focusMode?.includes?.("continuous")) advTap.push({ focusMode:"continuous" });
+                        if (advTap.length) await activeTrack.applyConstraints({ advanced: advTap });
+                    } catch{}
+                });
+
+                if (hasAnyCtl || caps.torch) {
+                    document.getElementById("camCtl").style.display = "flex";
+                }
+
+            } catch(e) {}
+        }
+
+        async function tryEnableTorch() {
+            try {
+                if (!activeTrack) return;
+                const caps = activeTrack.getCapabilities?.();
+                const btnTorch = document.getElementById("btnTorch");
+                
+                if (caps && caps.torch) {
+                    btnTorch.style.display = "inline-block";
+                    btnTorch.dataset.on = "0";
+                    btnTorch.onclick = async () => {
+                        const on = btnTorch.dataset.on === "1";
+                        await activeTrack.applyConstraints({ advanced: [{ torch: !on }] });
+                        btnTorch.dataset.on = on ? "0" : "1";
+                        btnTorch.classList.toggle("active-btn");
+                    };
+                    document.getElementById("camCtl").style.display = "flex";
+                }
+            } catch {}
+        }
+
+        function startAutofocusPulse() {
+            if (afPulseTimer) clearInterval(afPulseTimer);
+            afPulseTimer = setInterval(async () => {
+                try {
+                    if (!activeTrack) return;
+                    const caps = activeTrack.getCapabilities?.() || {};
+                    if (caps.focusMode?.includes?.("single-shot")){
+                        await activeTrack.applyConstraints({ advanced: [{ focusMode:"single-shot" }] });
+                    }
+                } catch{}
+            }, 2000);
+        }
+
+        // Inicia a câmera automaticamente ao abrir a página
+        window.onload = startCamera;
+    </script>
+</body>
+</html>

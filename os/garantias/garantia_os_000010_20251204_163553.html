@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>Garantia OS #10 — 2 por página (vertical)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --extra-down: 8mm;
+  }
+
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { width: 210mm; height: 297mm; margin:0; padding:0; background:#fff; }
+
+  .sheet { position: relative; width: 210mm; height: 297mm; overflow: hidden; }
+  .slot {
+    position: absolute; overflow: hidden;
+    width: 105mm; height: 297mm;
+  }
+  .slot.s1{ left: 0mm; top: 0mm; }
+  .slot.s2{ left: 105mm; top: 0mm; }
+  .fit {
+    position:absolute; left:0; top:0;
+    transform-origin: top left;
+    transform: scale(0.500000);
+    width: 210mm; height: 297mm;
+  }
+
+  /* ==== LAYOUT DO TERMO (estilo documento) ==== */
+
+  .card.garantia-doc {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 18mm 18mm 40mm;
+    background:#ffffff;
+    color:#111827;
+    font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .card.garantia-doc .logo{
+    position: absolute;
+    top: 14mm;
+    left: 18mm;
+    width: 32mm;
+    max-height: 22mm;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .titulo-principal{
+    text-align:center;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:0.5px;
+    color:#c00000;
+    text-transform:uppercase;
+    margin: 10mm 18mm 8mm;
+  }
+
+  .top-info{
+    display:flex;
+    justify-content:space-between;
+    gap:16mm;
+    margin-bottom:10mm;
+    font-size:11.5px;
+  }
+
+  .top-info .col{
+    flex:1;
+  }
+
+  .top-info .linha{
+    display:flex;
+    align-items:flex-end;
+    margin-bottom:3px;
+  }
+
+  .top-info .lbl{
+    width: 38mm;
+    font-weight:600;
+  }
+
+  .top-info .val{
+    flex:1;
+    border-bottom:1px solid #000;
+    min-height:4mm;
+    padding-bottom:1px;
+  }
+
+  .body-text{
+    font-size:11.5px;
+    color:#111827;
+    text-align:justify;
+    white-space:pre-wrap;
+  }
+
+  .assinaturas{
+    position:absolute;
+    left:18mm;
+    right:18mm;
+    bottom:20mm;
+    display:flex;
+    justify-content:space-between;
+    gap:18mm;
+    font-size:11px;
+  }
+
+  .assinatura{
+    flex:1;
+    text-align:center;
+  }
+
+  .linha-assinatura{
+    border-top:1px solid #000;
+    margin-top:12mm;
+    margin-bottom:4px;
+  }
+
+  .assinatura .legenda{
+    font-size:11px;
+  }
+
+  @media print {
+    html, body { background:#fff; }
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+          <div class="slot s1">
+        <div class="fit">
+          <div class="card garantia-doc">
+      <img class="logo" src="../uploads/print_logos/t4_s4_1764865752.png" alt="Logo">
+  
+  <div class="titulo-principal">
+    TERMO DE GARANTIA DE SERVIÇOS E PEÇAS
+  </div>
+
+  <div class="top-info">
+    <div class="col">
+      <div class="linha">
+        <span class="lbl">Cliente:</span>
+        <span class="val">Daniel</span>
+      </div>
+      <div class="linha">
+        <span class="lbl">CPF:</span>
+        <span class="val">51839043830</span>
+      </div>
+      <div class="linha">
+        <span class="lbl">Serviço Executado:</span>
+        <span class="val">Tela</span>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="linha">
+        <span class="lbl">Nº OS:</span>
+        <span class="val">#10</span>
+      </div>
+      <div class="linha">
+        <span class="lbl">Aparelho:</span>
+        <span class="val">S24</span>
+      </div>
+      <div class="linha">
+        <span class="lbl">Data do Serviço:</span>
+        <span class="val">04/12/2025</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-text">
+    TERMO DE GARANTIA<br />
+<br />
+Cliente: Daniel<br />
+Aparelho: S24<br />
+OS: #10<br />
+Data da retirada: 04/12/2025<br />
+Prazo de garantia: 90 dias<br />
+<br />
+1) A garantia é válida apenas para o serviço realizado e descrito na OS.<br />
+2) Danos por queda, impacto, oxidação, umidade ou mau uso não são cobertos.<br />
+3) Qualquer intervenção de terceiros cancela imediatamente a garantia.<br />
+4) É obrigatória a apresentação deste termo ou do número da OS para acionar a garantia.<br />
+<br />
+Assinatura do cliente: ______________________________  </div>
+
+  <div class="assinaturas">
+    <div class="assinatura">
+      <div class="linha-assinatura"></div>
+      <div class="legenda">Assinatura cliente</div>
+    </div>
+    <div class="assinatura">
+      <div class="linha-assinatura"></div>
+      <div class="legenda">Data</div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+          <div class="slot s2">
+        <div class="fit">
+          <div class="card garantia-doc">
+      <img class="logo" src="../uploads/print_logos/t4_s4_1764865752.png" alt="Logo">
+  
+  <div class="titulo-principal">
+    TERMO DE GARANTIA DE SERVIÇOS E PEÇAS
+  </div>
+
+  <div class="top-info">
+    <div class="col">
+      <div class="linha">
+        <span class="lbl">Cliente:</span>
+        <span class="val">Daniel</span>
+      </div>
+      <div class="linha">
+        <span class="lbl">CPF:</span>
+        <span class="val">51839043830</span>
+      </div>
+      <div class="linha">
+        <span class="lbl">Serviço Executado:</span>
+        <span class="val">Tela</span>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="linha">
+        <span class="lbl">Nº OS:</span>
+        <span class="val">#10</span>
+      </div>
+      <div class="linha">
+        <span class="lbl">Aparelho:</span>
+        <span class="val">S24</span>
+      </div>
+      <div class="linha">
+        <span class="lbl">Data do Serviço:</span>
+        <span class="val">04/12/2025</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-text">
+    TERMO DE GARANTIA<br />
+<br />
+Cliente: Daniel<br />
+Aparelho: S24<br />
+OS: #10<br />
+Data da retirada: 04/12/2025<br />
+Prazo de garantia: 90 dias<br />
+<br />
+1) A garantia é válida apenas para o serviço realizado e descrito na OS.<br />
+2) Danos por queda, impacto, oxidação, umidade ou mau uso não são cobertos.<br />
+3) Qualquer intervenção de terceiros cancela imediatamente a garantia.<br />
+4) É obrigatória a apresentação deste termo ou do número da OS para acionar a garantia.<br />
+<br />
+Assinatura do cliente: ______________________________  </div>
+
+  <div class="assinaturas">
+    <div class="assinatura">
+      <div class="linha-assinatura"></div>
+      <div class="legenda">Assinatura cliente</div>
+    </div>
+    <div class="assinatura">
+      <div class="linha-assinatura"></div>
+      <div class="legenda">Data</div>
+    </div>
+  </div>
+</div>
+        </div>
+      </div>
+      </div>
+
+</body>
+</html>

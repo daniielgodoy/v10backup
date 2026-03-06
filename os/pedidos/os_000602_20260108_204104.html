@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>OS #602 — 2 por página (horizontal)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --extra-down: 8mm;
+  }
+
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; text-align: left;}
+  html, body { width: 297mm; height: 210mm; margin:0; padding:0; background:#fff; }
+
+  .sheet { position: relative; width: 297mm; height: 210mm; overflow: hidden; }
+  .slot {
+    position: absolute; overflow: hidden;
+    width: 148.5mm; height: 210mm;
+  }
+  .slot.s1{ left: 0mm; top: 0mm; }
+  .slot.s2{ left: 148.5mm; top: 0mm; }
+  .fit {
+    position:absolute; left:0; top:0;
+    transform-origin: top left;
+    transform: scale(0.707071);
+    width: 210mm; height: 297mm;
+  }
+
+  .card {
+    position: relative;
+    width: 210mm; height: 297mm;
+    padding: 12mm 12mm 10mm;
+    background:#fff; color:#0f172a;
+    font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;
+  }
+
+  .card .logo{
+    position: absolute;
+    top: 7mm;
+    left: 7mm;
+    width: 40mm;
+    max-height: 18mm;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.95;
+    filter: drop-shadow(0 0.8mm 0.8mm rgba(0,0,0,0.10));
+  }
+
+  .card h1 {
+    border:1px solid #cfd9ff;
+    margin:0 auto 10px;
+    text-align:center;
+    width: 50%;
+    border-radius:100px;
+    background: #cfd9ff;
+    font-size: 25px;
+    font-weight: 800;
+  }
+
+  .badge{
+    display:inline-block; padding:7px 14px; border-radius:12px;
+    background:#e6edff; color:#243ea6; font-weight:700; font-size:14px;
+    border:1px solid #cfd9ff; margin:0 auto 10px; display:block; text-align:center; width: 30%;
+  }
+
+  h1{
+    font-size:25px;
+    font-weight:800;
+    text-align:center;
+    margin:4px 0 6px;
+  }
+
+  .sub{
+    text-align:center;
+    font-size:13.5px;
+    color:#475569;
+    line-height:1.4;
+    margin-bottom:12px;
+  }
+
+  .grid-3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; }
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .grid-8{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+
+  .grid-8 .val{ background:#daefdc; }
+  .grid-2 .val{ background:#dcffff; }
+  .grid-3 .val{ background:#f3cfce; }
+  .pay    .val{ background:#FFFFC5; }
+  .val.long{ min-height:90px; background:#daefdc; }
+
+  .mt8{ margin-top:9px; }
+  .field{ display:flex; flex-direction:column; gap:4px; }
+  .lbl{ font-size:12px; color:#2e3a4b; }
+  .val{
+    border:1px solid #cfd7e6; padding:11px 12px;
+    border-radius:10px; font-size:13.5px; color:#0b1220; min-height:38px;
+    display:flex; align-items:center;
+  }
+
+  .pay{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:9px; margin-top:9px;
+  }
+  .pay .lbl{ display:flex; align-items:center; gap:6px; }
+  .tick{ width:13px; height:13px; border-radius:3px; background:#16a34a; display:inline-block; }
+
+  .senha-row{
+    display:grid; grid-template-columns:135px 1fr auto;
+    gap:11px; align-items:end; margin-top:9px;
+  }
+  .padlock{
+    width:135px; height:135px;
+    border:1px solid #cfd7e6; background:#eef2f7; border-radius:10px;
+    display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr);
+    gap:10px; padding:10px;
+    min-width:135px; min-height:135px;
+  }
+  .dot{
+    border:1px dashed #94a3b8; border-radius:8px;
+    position:relative; display:flex; align-items:center; justify-content:center;
+  }
+  .ball{
+    width:22px; height:22px; border-radius:50%;
+    background:#0f172a; color:#fff; font-size:13px;
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+
+  .checks{
+    display:flex; align-items:center;
+    gap:14px; margin-bottom:6px; white-space:nowrap;
+  }
+  .check{
+    width:15px; height:15px;
+    border:1px solid #94a3b8; border-radius:4px;
+    display:inline-block; position:relative; background:#fff;
+  }
+  .check.on{ background:#2c4de2; border-color:#2c4de2; }
+  .check.on::after{
+    content:""; position:absolute; left:3px; top:1px; width:6px; height:10px;
+    border:2px solid #0f172a; border-top:none; border-left:none; transform:rotate(45deg);
+  }
+  .checklbl{
+    font-size:13px;
+    color:#0f172a;
+    display:flex; align-items:center; gap:8px;
+  }
+
+  .warn{
+    margin-top:11px;
+    text-align:center;
+    color:#b91c1c;
+    font-weight:700;
+    font-size:13px;
+  }
+  .notice{
+    margin-top:7px;
+    color:#64748b;
+    font-size:12px;
+    text-align:center;
+    line-height:1.4;
+  }
+
+  /* =========================
+     ASSINATURA (imagem acima + linha + texto)
+     ========================= */
+
+  .assin{
+    margin-top: 8mm;
+    text-align: center;
+    color: #0f172a;
+  }
+
+  .assin-img-wrap{
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 18mm;
+    margin: 0 auto 0.01mm;
+  }
+
+  .assin-img-wrap.assin-empty{
+    opacity: 0;
+  }
+
+  .assin-img{
+    max-width: 60mm;
+    max-height: 16mm;
+    object-fit: contain;
+transform: translateY(-1.2mm);
+    -webkit-filter: grayscale(100%) brightness(0) contrast(120%);
+    filter: grayscale(100%) brightness(0) contrast(120%);
+  }
+
+  .assin-line{
+    width: 65%;
+    margin: 0 auto 5px;
+    border-top: 1px solid #94a3b8;
+    height: 0.6mm;
+  }
+
+  .assin small{
+    display: block;
+    margin-top: 2px;
+    color: #64748b;
+    font-size: 12px;
+  }
+
+  #dbg{
+    font:11px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;
+    color:#555;
+    padding:4px 8px;
+    border-bottom:1px dashed #ddd;
+    background:#fafafa;
+  }
+
+  @media print {
+    #dbg{ display:none; }
+    html, body { background:#fff; }
+  }
+.shop-info-header {
+    position: absolute;
+    /* Ajustado para alinhar verticalmente com o centro da faixa do número da OS */
+    right: 12mm; 
+    width: auto;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.header-inner {
+    display: flex;
+    flex-direction: column;
+    /* Espaçamento entre as linhas para não encavalar no texto de baixo */
+    gap: 1.5mm; 
+    text-align: right;
+}
+
+.header-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.header-line .icon {
+    font-size: 12px;
+    color: #e91e63;
+    /* Mantendo o ícone à direita do texto para economizar espaço central */
+    order: 1; 
+}
+
+.header-line .text {
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+    white-space: nowrap;
+    order: 1;
+}
+</style>
+</head>
+<body>
+
+  <div class="sheet">
+          <div class="slot s1">
+        <div class="fit">
+          <div class="card">
+      <img class="logo" src="../uploads/avatars/u8.jpg" alt="Logo">
+  
+<div class="shop-info-header">
+    <div class="header-inner">
+                    </div>
+</div>
+
+  <h1>Ordem de Serviço <span>#602</span></h1>
+
+  <div class="sub">
+    Fica neste ato o cliente responsável civil e criminalmente pela procedência do aparelho.<br>
+    Não nos responsabilizamos por cartões ou chips deixados no aparelho.
+  </div>
+
+  <div class="grid-3">
+    <div class="field"><div class="lbl">Nome:</div><div class="val">Melissa</div></div>
+    <div class="field"><div class="lbl">Telefone:</div><div class="val">12981017526</div></div>
+    <div class="field"><div class="lbl">CPF:</div><div class="val">44178236857</div></div>
+  </div>
+
+  <div class="grid-2 mt8">
+    <div class="field"><div class="lbl">CEP:</div><div class="val"></div></div>
+    <div class="field"><div class="lbl">Logradouro:</div><div class="val"></div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field"><div class="lbl">Número:</div><div class="val"></div></div>
+    <div class="field"><div class="lbl">Bairro:</div><div class="val">Jardim do Vale</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field"><div class="lbl">Cidade:</div><div class="val">Guaratinguetá</div></div>
+    <div class="field"><div class="lbl">UF:</div><div class="val"></div></div>
+  </div>
+
+  <div class="grid-8">
+    <div class="field"><div class="lbl">Modelo do aparelho:</div><div class="val">A10</div></div>
+    <div class="field"><div class="lbl">Serviço prestado:</div><div class="val">Orçamento</div></div>
+  </div>
+
+  <div class="grid-8">
+    <div class="field"><div class="lbl">Data de entrada:</div><div class="val">08/01/2026</div></div>
+    <div class="field"><div class="lbl">Hora de entrada:</div><div class="val">16:39:00</div></div>
+  </div>
+
+  <div class="field mt8">
+    <div class="lbl">Observações:</div>
+    <div class="val long">Se for só a tela pode trocar no valor de 160 em dinheiro/ carregamento oscilando</div>
+  </div>
+
+  <div class="pay">
+    <div class="field">
+      <div class="lbl"><span class="tick"></span> Valor Dinheiro / Pix (R$)</div>
+      <div class="val">0,00</div>
+    </div>
+    <div class="field">
+      <div class="lbl">💳 Valor Cartão (R$)</div>
+      <div class="val">0,00</div>
+    </div>
+  </div>
+
+  <div class="senha-row">
+    <div class="field">
+      <div class="lbl">Senha padrão:</div>
+      <div class="padlock">
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+              </div>
+    </div>
+    <div class="field">
+      <div class="lbl">Senha escrita (se houver)</div>
+      <div class="val"></div>
+    </div>
+    <div class="checks">
+      <span class="check on"></span><span class="checklbl">Pagamento na retirada</span>
+      <span class="check"></span><span class="checklbl">Pagamento na entrada</span>
+    </div>
+  </div>
+
+  <div class="warn">Aparelho só será liberado mediante apresentação desta ordem de serviço.</div>
+  <div class="notice">
+    Caso o aparelho não seja retirado em até 30 (trinta) dias após a conclusão do serviço, será cobrada multa de 1% (um por cento) ao dia sobre o valor total do serviço, conforme o Artigo 408 do Código Civil Brasileiro.
+  </div>
+
+  <div class="assin">
+          <div class="assin-img-wrap assin-empty"></div>
+    
+    <div class="assin-line"></div>
+    <small>Assinatura do cliente</small>
+  </div>
+
+</div>
+        </div>
+      </div>
+          <div class="slot s2">
+        <div class="fit">
+          <div class="card">
+      <img class="logo" src="../uploads/avatars/u8.jpg" alt="Logo">
+  
+<div class="shop-info-header">
+    <div class="header-inner">
+                    </div>
+</div>
+
+  <h1>Ordem de Serviço <span>#602</span></h1>
+
+  <div class="sub">
+    Fica neste ato o cliente responsável civil e criminalmente pela procedência do aparelho.<br>
+    Não nos responsabilizamos por cartões ou chips deixados no aparelho.
+  </div>
+
+  <div class="grid-3">
+    <div class="field"><div class="lbl">Nome:</div><div class="val">Melissa</div></div>
+    <div class="field"><div class="lbl">Telefone:</div><div class="val">12981017526</div></div>
+    <div class="field"><div class="lbl">CPF:</div><div class="val">44178236857</div></div>
+  </div>
+
+  <div class="grid-2 mt8">
+    <div class="field"><div class="lbl">CEP:</div><div class="val"></div></div>
+    <div class="field"><div class="lbl">Logradouro:</div><div class="val"></div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field"><div class="lbl">Número:</div><div class="val"></div></div>
+    <div class="field"><div class="lbl">Bairro:</div><div class="val">Jardim do Vale</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="field"><div class="lbl">Cidade:</div><div class="val">Guaratinguetá</div></div>
+    <div class="field"><div class="lbl">UF:</div><div class="val"></div></div>
+  </div>
+
+  <div class="grid-8">
+    <div class="field"><div class="lbl">Modelo do aparelho:</div><div class="val">A10</div></div>
+    <div class="field"><div class="lbl">Serviço prestado:</div><div class="val">Orçamento</div></div>
+  </div>
+
+  <div class="grid-8">
+    <div class="field"><div class="lbl">Data de entrada:</div><div class="val">08/01/2026</div></div>
+    <div class="field"><div class="lbl">Hora de entrada:</div><div class="val">16:39:00</div></div>
+  </div>
+
+  <div class="field mt8">
+    <div class="lbl">Observações:</div>
+    <div class="val long">Se for só a tela pode trocar no valor de 160 em dinheiro/ carregamento oscilando</div>
+  </div>
+
+  <div class="pay">
+    <div class="field">
+      <div class="lbl"><span class="tick"></span> Valor Dinheiro / Pix (R$)</div>
+      <div class="val">0,00</div>
+    </div>
+    <div class="field">
+      <div class="lbl">💳 Valor Cartão (R$)</div>
+      <div class="val">0,00</div>
+    </div>
+  </div>
+
+  <div class="senha-row">
+    <div class="field">
+      <div class="lbl">Senha padrão:</div>
+      <div class="padlock">
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+                  <div class="dot"></div>
+              </div>
+    </div>
+    <div class="field">
+      <div class="lbl">Senha escrita (se houver)</div>
+      <div class="val"></div>
+    </div>
+    <div class="checks">
+      <span class="check on"></span><span class="checklbl">Pagamento na retirada</span>
+      <span class="check"></span><span class="checklbl">Pagamento na entrada</span>
+    </div>
+  </div>
+
+  <div class="warn">Aparelho só será liberado mediante apresentação desta ordem de serviço.</div>
+  <div class="notice">
+    Caso o aparelho não seja retirado em até 30 (trinta) dias após a conclusão do serviço, será cobrada multa de 1% (um por cento) ao dia sobre o valor total do serviço, conforme o Artigo 408 do Código Civil Brasileiro.
+  </div>
+
+  <div class="assin">
+          <div class="assin-img-wrap assin-empty"></div>
+    
+    <div class="assin-line"></div>
+    <small>Assinatura do cliente</small>
+  </div>
+
+</div>
+        </div>
+      </div>
+      </div>
+
+</body>
+</html>

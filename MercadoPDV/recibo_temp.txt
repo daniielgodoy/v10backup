@@ -1,0 +1,40 @@
+         V10 ASSISTENCIA TECNICA EIRELI         
+     PRACA CONSELHEIRO RODRIGUES ALVES 158      
+               GUARATINGUETA - SP               
+   TEL: (12) 98196-4272 - IG: @lojasv10aleky    
+  CNPJ 00.000.000/0001-00 IE ISENTO IM ISENTO   
+------------------------------------------------
+     Extrato No. 000042 do RECIBO DE VENDA      
+------------------------------------------------
+# | COD | DESC | QTD | UN | VL UN R$ | VL ITEM
+------------------------------------------------
+001  6998473852544 CARREGADOR KAIDI 65W KD-681CC
+         1 UN X 75,00                      75,00
+------------------------------------------------
+Total bruto de itens                       75,00
+Total de descontos sobre item             - 0,00
+Total de acrescimos sobre item              0,00
+Total R$                                   75,00
+Dinheiro                                   75,00
+Troco                                       0,00
+------------------------------------------------
+            Comete crime quem sonega            
+------------------------------------------------
+OBSERVACOES DO CONTRIBUINTE
+Documento sem valor fiscal. Nao gera direito a
+credito fiscal de ICMS/IPI.
+Data/Hora: 2026-03-05 09:24:23
+
+       ||||||||||||||||||||||||||||||||||       
+                 Cod: 00000042                  
+
+Consumidor
+No. Recibo: 000042
+
+Desenvolvido por: V10 OS
+
+
+
+
+
+

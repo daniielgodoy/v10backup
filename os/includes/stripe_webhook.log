@@ -1,0 +1,3643 @@
+[2025-11-25 16:46:50] erro: STRIPE_WEBHOOK_SECRET vazio
+
+[2025-11-25 16:47:07] erro: STRIPE_WEBHOOK_SECRET vazio
+
+[2025-11-25 17:00:57] raw_payload: {
+  "id": "evt_1SXOffK6qGecE3oLS1k70bfH",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764086451,
+  "data": {
+    "object": {
+      "id": "cs_test_a1JvauMvynwb66pM8ypZmIemJsl3lwy5FBpJiJFYIiULXDGRSCdHpcZTKQ",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "https://v10aleky.com.br/os/planos.php?cancel=1",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764086434,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TUNQDn4tb1zSdD",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "daniielgodoy00@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "daniielgodoy00@gmail.com",
+      "discounts": [],
+      "expires_at": 1764172834,
+      "invoice": "in_1SXOfcK6qGecE3oLPTsqNcrR",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "admin_telefone": "12992438547",
+        "admin_nome": "Daniel",
+        "admin_senha": "31335581d",
+        "plan_id": "2",
+        "plan_code": "pro",
+        "tenant_nome": "V10",
+        "admin_email": "daniielgodoy00@gmail.com",
+        "plan_name": "Pro"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1SXOfeK6qGecE3oLoZlQEPth",
+      "success_url": "https://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-11-25 17:00:57] sig_header: t=1764086451,v1=2491f629de9e059aabf53fcee8a388add8778e33ccc7f81bdd96b2725520f580,v0=6d22ee060395ab36e1bfadb823ffe019e8a69669ce19a0224d471f070b2d5188
+
+[2025-11-25 17:00:57] event_type: checkout.session.completed
+
+[2025-11-25 17:00:57] session_metadata: Array
+(
+    [plan_id] => 0
+    [plan_code] => 
+    [tenant_nome] => 
+    [admin_nome] => 
+    [admin_email] => 
+    [admin_tel] => 
+    [stripe_subscription_id] => sub_1SXOfeK6qGecE3oLoZlQEPth
+    [stripe_customer_id] => cus_TUNQDn4tb1zSdD
+    [stripe_payment_intent] => 
+)
+
+
+[2025-11-25 17:00:57] erro: Metadata incompleta (plano/tenant/admin)
+
+[2025-11-25 17:07:41] raw_payload: {
+  "id": "evt_1SXOmBK6qGecE3oLeZfxNXzp",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764086855,
+  "data": {
+    "object": {
+      "id": "cs_test_a1IqtEsqTAJGqUkK8dQqNbtCziELq37nOVWG991ae3nZ9ZMcBw7dCLY8se",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "https://v10aleky.com.br/os/planos.php?cancel=1",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764086840,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TUNXoCdTIVzH37",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "daniielgodoy00@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "daniielgodoy00@gmail.com",
+      "discounts": [],
+      "expires_at": 1764173240,
+      "invoice": "in_1SXOm8K6qGecE3oLepzYNoTz",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "Pro",
+        "admin_nome": "Daniel",
+        "admin_senha": "31335581d",
+        "plan_code": "pro",
+        "plan_id": "2",
+        "tenant_nome": "V10",
+        "admin_email": "daniielgodoy00@gmail.com",
+        "admin_telefone": "12992438547"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1SXOmAK6qGecE3oLzZth3SG4",
+      "success_url": "https://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-11-25 17:07:41] sig_header: t=1764086855,v1=991dbcf52fb928217c023270e734fdb98c09491d812ff2665953ef898a81fe6f,v0=59020c4d5530ed82b1928323985af692cc03d4f1c331cd4e4ca637cb2a10491e
+
+[2025-11-25 17:07:41] event_type: checkout.session.completed
+
+[2025-11-25 17:07:41] session_metadata: Array
+(
+    [plan_id] => 2
+    [plan_code] => pro
+    [plan_name] => Pro
+    [tenant_nome] => V10
+    [admin_nome] => Daniel
+    [admin_email] => daniielgodoy00@gmail.com
+    [admin_tel] => 12992438547
+    [stripe_subscription_id] => sub_1SXOmAK6qGecE3oLzZth3SG4
+    [stripe_customer_id] => cus_TUNXoCdTIVzH37
+    [stripe_payment_intent] => 
+)
+
+
+[2025-11-25 17:07:41] success: Array
+(
+    [tenant_id] => 32
+    [admin_id] => 34
+    [subscription_id] => 24
+    [invoice_id] => 24
+    [period_end] => 2025-12-25 17:07:41
+)
+
+
+[2025-11-25 17:46:16] raw_payload: {
+  "id": "evt_1SXOS0K6qGecE3oLz4jgm9Sm",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764085604,
+  "data": {
+    "object": {
+      "id": "cs_test_a1NOXGYS7fg6IsmASCoIEHbHQOFvAO1zMJzhOwZJgTItes1ts1RoqE9Nsa",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "https://v10aleky.com.br/os/planos.php?cancelado=1",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764085270,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TUNCvgKSXTbKDs",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "jlucacotestet@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "jlucacotestet@gmail.com",
+      "discounts": [],
+      "expires_at": 1764171670,
+      "invoice": "in_1SXORxK6qGecE3oLC9dXLMJD",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_code": "pro",
+        "subscription_id": "23",
+        "tenant_id": "31",
+        "invoice_id": "23"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": {
+        "id": "pmc_1SXNc9K6qGecE3oLF2OBNKyx",
+        "parent": null
+      },
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1SXORzK6qGecE3oLrEaYYkK7",
+      "success_url": "https://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-11-25 17:46:16] sig_header: t=1764089175,v1=576767d76215349825a89b043b69ed19670915e24229bff2ad12e601505b0c26,v0=270c32060f2ab7420633e0129a54779bd94e8c13f8aaf57ac155a1106d54c2c4
+
+[2025-11-25 17:46:16] event_type: checkout.session.completed
+
+[2025-11-25 17:46:16] session_metadata: Array
+(
+    [plan_id] => 0
+    [plan_code] => pro
+    [plan_name] => 
+    [tenant_nome] => 
+    [admin_nome] => 
+    [admin_email] => 
+    [admin_tel] => 
+    [stripe_subscription_id] => sub_1SXORzK6qGecE3oLrEaYYkK7
+    [stripe_customer_id] => cus_TUNCvgKSXTbKDs
+    [stripe_payment_intent] => 
+)
+
+
+[2025-11-25 17:46:16] erro: Metadata incompleta (plano/tenant/admin)
+
+[2025-11-25 18:27:15] raw_payload: {
+  "id": "evt_1SXQ1GK6qGecE3oLa7wBOmGT",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764091634,
+  "data": {
+    "object": {
+      "id": "cs_test_a1dorzJW6MPosaCiT1DjdUypw6QA3yHa6HyXYEyCGKuYl1tk4SfQX2wOJd",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "https://v10aleky.com.br/os/planos.php?cancel=1",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764091596,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TUOoSgz1XTiq2y",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "v108320aleky@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "v108320aleky@gmail.com",
+      "discounts": [],
+      "expires_at": 1764177996,
+      "invoice": "in_1SXQ1DK6qGecE3oLrNO2NhZF",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "Pro",
+        "admin_nome": "teste",
+        "admin_senha": "teste12",
+        "plan_code": "pro",
+        "plan_id": "2",
+        "tenant_nome": "teste",
+        "admin_email": "v108320aleky@gmail.com",
+        "admin_telefone": "12981964272"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1SXQ1EK6qGecE3oL4Naiy1Wb",
+      "success_url": "https://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-11-25 18:27:15] sig_header: t=1764091634,v1=4ad573063c94c3ccdebb373b71fa64f9406230be5b30c965b17822b4e9eb0d30,v0=7a5d2458f704fb8995c53053ccda362e57e528dc9c5648c1371cbf13a6f1769e
+
+[2025-11-25 18:27:15] event_type: checkout.session.completed
+
+[2025-11-25 18:27:15] session_metadata: Array
+(
+    [plan_id] => 2
+    [plan_code] => pro
+    [plan_name] => Pro
+    [tenant_nome] => teste
+    [admin_nome] => teste
+    [admin_email] => v108320aleky@gmail.com
+    [admin_tel] => 12981964272
+    [stripe_subscription_id] => sub_1SXQ1EK6qGecE3oL4Naiy1Wb
+    [stripe_customer_id] => cus_TUOoSgz1XTiq2y
+    [stripe_payment_intent] => 
+)
+
+
+[2025-11-25 18:27:15] success: Array
+(
+    [tenant_id] => 33
+    [admin_id] => 36
+    [subscription_id] => 25
+    [invoice_id] => 25
+    [period_end] => 2025-12-25 18:27:15
+)
+
+
+[2025-12-03 14:10:27] raw_payload: {
+  "id": "evt_1SaFp9K6qGecE3oLYjC0evMN",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764767427,
+  "data": {
+    "object": {
+      "id": "cs_test_a1E1ZZz6BR4CX6NERRgTzVFywIhVimCUsHGPOzL3FfiH1lE5vQBEylpKWq",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-5-v108320aleky@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764767385,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TXKUrNXy189U0Y",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "v108320aleky@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "v108320aleky@gmail.com",
+      "discounts": [],
+      "expires_at": 1764853785,
+      "invoice": "in_1SaFp6K6qGecE3oLf4OfbgtU",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "shop_name": "",
+        "v10_plan_id": "5",
+        "v10_plan_code": "basic",
+        "v10_plan_name": "Pro",
+        "customer_phone": "",
+        "customer_name": "joao lucas"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1SaFp7K6qGecE3oLGtPOGTML",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-03 14:10:27] sig_header: t=1764767427,v1=8d6240489ceb70ab98764dc0d2ddd2032382fe95bbb7d4c995b010b0d5ebb60c,v0=05d2380184b0ddbb99b0129f356054d64f444374feb9aeb5d7c21e239a4461ad
+
+[2025-12-03 14:10:27] event_type: checkout.session.completed
+
+[2025-12-03 14:10:27] session_metadata: Array
+(
+    [plan_id] => 0
+    [plan_code] => 
+    [plan_name] => 
+    [tenant_nome] => 
+    [admin_nome] => 
+    [admin_email] => 
+    [admin_tel] => 
+    [stripe_subscription_id] => sub_1SaFp7K6qGecE3oLGtPOGTML
+    [stripe_customer_id] => cus_TXKUrNXy189U0Y
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-03 14:10:27] erro: Metadata incompleta (plano/tenant/admin)
+
+[2025-12-03 14:20:26] raw_payload: {
+  "id": "evt_1SaFyoK6qGecE3oLWdjbVKnA",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764768026,
+  "data": {
+    "object": {
+      "id": "cs_test_a1ltTQJYilXQpc2OxJ1faiSN3I7iPO9rhLLdKMVuu5gBppC3t3bs1gm4Iy",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-6-admin@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764767996,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TXKeWzTWQSzp1E",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "admin@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "admin@gmail.com",
+      "discounts": [],
+      "expires_at": 1764854396,
+      "invoice": "in_1SaFylK6qGecE3oL1EM3Lq9k",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "Premium",
+        "admin_nome": "Daniel",
+        "admin_senha": "123456789",
+        "v10_source": "home.php_modal",
+        "plan_id": "6",
+        "v10_plan_id": "6",
+        "plan_code": "premium",
+        "tenant_nome": "Daniel",
+        "admin_email": "admin@gmail.com",
+        "admin_telefone": ""
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1SaFymK6qGecE3oLAqGN4xwB",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-03 14:20:26] sig_header: t=1764768026,v1=e1d65d53b4ddb670db636982778c76dddd07cd18e65cb78ffca85d0794754090,v0=58add75a55ce48ada52c3083c2d24f9dc1fdda641e4a199f8e24b0aec9a61694
+
+[2025-12-03 14:20:26] event_type: checkout.session.completed
+
+[2025-12-03 14:20:26] session_metadata: Array
+(
+    [plan_id] => 6
+    [plan_code] => premium
+    [plan_name] => Premium
+    [tenant_nome] => Daniel
+    [admin_nome] => Daniel
+    [admin_email] => admin@gmail.com
+    [admin_tel] => 
+    [stripe_subscription_id] => sub_1SaFymK6qGecE3oLAqGN4xwB
+    [stripe_customer_id] => cus_TXKeWzTWQSzp1E
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-03 14:20:26] success: Array
+(
+    [tenant_id] => 35
+    [admin_id] => 38
+    [subscription_id] => 26
+    [invoice_id] => 26
+    [period_end] => 2026-01-03 14:20:26
+)
+
+
+[2025-12-03 22:03:40] raw_payload: {
+  "id": "evt_1SaND5K6qGecE3oLQLHfjw0P",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764795818,
+  "data": {
+    "object": {
+      "id": "cs_test_a1j5n8dQH1AcNGDqo1Xf5WcEFRie0FGQEIPT0Pi5eaRbakeA90Ft8WHi9x",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-6-aleky@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764795803,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TXS7xJrilaWBjy",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "aleky@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "aleky@gmail.com",
+      "discounts": [],
+      "expires_at": 1764882203,
+      "invoice": "in_1SaND2K6qGecE3oLZzOcn5Vd",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "Premium",
+        "admin_nome": "Aleky",
+        "admin_senha": "31335581d",
+        "v10_source": "home.php_modal",
+        "plan_id": "6",
+        "v10_plan_id": "6",
+        "plan_code": "premium",
+        "tenant_nome": "V10",
+        "admin_email": "aleky@gmail.com",
+        "admin_telefone": "31335581"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1SaND3K6qGecE3oLN1ssHR2b",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-03 22:03:40] sig_header: t=1764795819,v1=a120053c38ca45b4220de7ed5a4e34d4df58fa405114d26384ba50f280af2ac3,v0=e0e0b060895cee3be162817a17ac0e65d6964b79c3d9c3f063e825c7700727fc
+
+[2025-12-03 22:03:40] event_type: checkout.session.completed
+
+[2025-12-03 22:03:40] session_metadata: Array
+(
+    [plan_id] => 6
+    [plan_code] => premium
+    [plan_name] => Premium
+    [tenant_nome] => V10
+    [shop_nome] => V10
+    [admin_nome] => Aleky
+    [admin_email] => aleky@gmail.com
+    [admin_tel] => 31335581
+    [stripe_subscription_id] => sub_1SaND3K6qGecE3oLN1ssHR2b
+    [stripe_customer_id] => cus_TXS7xJrilaWBjy
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-03 22:03:40] success: Array
+(
+    [tenant_id] => 36
+    [shop_id] => 6
+    [admin_id] => 40
+    [subscription_id] => 27
+    [invoice_id] => 27
+    [period_end] => 2026-01-03 22:03:40
+)
+
+
+[2025-12-04 14:36:52] raw_payload: {
+  "id": "evt_1SaciCK6qGecE3oLQp7VeMa2",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764855408,
+  "data": {
+    "object": {
+      "id": "cs_test_a1s9XJaAT7w9S0eoRYt5w497HMdOABZBazrltUgRvX7lPM6cdo4zMKddo4",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-2-daniielgodoy00@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764855386,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TXi8xNnNQJEkAx",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "daniielgodoy00@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "daniielgodoy00@gmail.com",
+      "discounts": [],
+      "expires_at": 1764941786,
+      "invoice": "in_1Saci9K6qGecE3oLvwHfbScG",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "Basic",
+        "admin_nome": "Daniel Godoy",
+        "admin_senha": "31335581d",
+        "v10_source": "home.php_modal",
+        "plan_id": "2",
+        "v10_plan_id": "2",
+        "plan_code": "pro",
+        "admin_email": "daniielgodoy00@gmail.com",
+        "tenant_nome": "Godoy Shop",
+        "shop_name": "Godoy Shop",
+        "admin_telefone": "1292438547"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1SaciBK6qGecE3oL5LQQtr4s",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-04 14:36:52] sig_header: t=1764855408,v1=0d3db06a9e80f1ea19ed401600886d1e59cfc7171195c9f197bc028c4be2f577,v0=7525d2d51ce5af3a140606503e80e595737dee1303a456f6613edbc97be0d22d
+
+[2025-12-04 14:36:52] event_type: checkout.session.completed
+
+[2025-12-04 14:36:52] session_metadata: Array
+(
+    [plan_id] => 2
+    [plan_code] => pro
+    [plan_name] => Basic
+    [tenant_nome] => Godoy Shop
+    [shop_nome] => Godoy Shop
+    [admin_nome] => Daniel Godoy
+    [admin_email] => daniielgodoy00@gmail.com
+    [admin_tel] => 1292438547
+    [stripe_subscription_id] => sub_1SaciBK6qGecE3oL5LQQtr4s
+    [stripe_customer_id] => cus_TXi8xNnNQJEkAx
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-04 14:36:52] success: Array
+(
+    [tenant_id] => 1
+    [shop_id] => 1
+    [admin_id] => 1
+    [subscription_id] => 1
+    [invoice_id] => 28
+    [period_end] => 2026-01-04 14:36:52
+)
+
+
+[2025-12-04 15:02:05] raw_payload: {
+  "id": "evt_1Sad6bK6qGecE3oLWtNzWAdL",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764856921,
+  "data": {
+    "object": {
+      "id": "cs_test_a1nBggYTtiUV4qoJG707rTtPdzI9D4YetYaWmSWuBhePZDIb4TAilUbvyV",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-6-jlucaco@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764856867,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TXiXnHanimce6L",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "jlucaco@gmail.com",
+        "individual_name": null,
+        "name": "JOAO LUCAS DE CASTRO COSTA",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "jlucaco@gmail.com",
+      "discounts": [],
+      "expires_at": 1764943267,
+      "invoice": "in_1Sad6YK6qGecE3oLCQUdVnKI",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "Premium",
+        "admin_nome": "João Lucas de castro costa",
+        "admin_senha": "Estrela.123",
+        "v10_source": "home.php_modal",
+        "plan_id": "6",
+        "v10_plan_id": "6",
+        "plan_code": "premium",
+        "admin_email": "jlucaco@gmail.com",
+        "tenant_nome": "V10",
+        "shop_name": "V10",
+        "admin_telefone": "12991294438"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1Sad6aK6qGecE3oLOGlTNAqS",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-04 15:02:05] sig_header: t=1764856921,v1=61d9ec82aa339432b6748febc85ba6a7cdea7ea08334e8780c38104420cb16f0,v0=cb90d4dd138ee3522e96ca6523581887752494dbb9ea61d2f8086840115b6a76
+
+[2025-12-04 15:02:06] event_type: checkout.session.completed
+
+[2025-12-04 15:02:06] session_metadata: Array
+(
+    [plan_id] => 6
+    [plan_code] => premium
+    [plan_name] => Premium
+    [tenant_nome] => V10
+    [shop_nome] => V10
+    [admin_nome] => João Lucas de castro costa
+    [admin_email] => jlucaco@gmail.com
+    [admin_tel] => 12991294438
+    [stripe_subscription_id] => sub_1Sad6aK6qGecE3oLOGlTNAqS
+    [stripe_customer_id] => cus_TXiXnHanimce6L
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-04 15:02:06] success: Array
+(
+    [tenant_id] => 2
+    [shop_id] => 2
+    [admin_id] => 2
+    [subscription_id] => 2
+    [invoice_id] => 29
+    [period_end] => 2026-01-04 15:02:06
+)
+
+
+[2025-12-04 15:10:26] raw_payload: {
+  "id": "evt_1SadEfK6qGecE3oLPc7HFbDs",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764857421,
+  "data": {
+    "object": {
+      "id": "cs_test_a1bh5qMY4m2TegJSHHmHqY4j1KRZQyG0TYt7dFzkyn1xu3opRuejdB7MOn",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-2-pamelasilvadepaula90@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764857358,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TXifFXdIcJ3nNx",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "pamelasilvadepaula90@gmail.com",
+        "individual_name": null,
+        "name": "Dani",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "pamelasilvadepaula90@gmail.com",
+      "discounts": [],
+      "expires_at": 1764943758,
+      "invoice": "in_1SadEbK6qGecE3oLVFdH6BQa",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "Basic",
+        "v10_source": "home.php_modal",
+        "admin_senha": "9087pm90",
+        "admin_nome": "Pamela Silva Rodrigues de Paula",
+        "plan_id": "2",
+        "v10_plan_id": "2",
+        "plan_code": "pro",
+        "tenant_nome": "Pink glamour",
+        "admin_email": "pamelasilvadepaula90@gmail.com",
+        "shop_name": "Pink glamour",
+        "admin_telefone": "12996309293"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1SadEdK6qGecE3oLZgxMtGWo",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-04 15:10:26] sig_header: t=1764857421,v1=0d49fc43f995b8ca756cdb2fbdbfa32e498895458eec23b042475ba63ccc2754,v0=b11cc3b386bac3ca0ab288f23430792b16158872628715ef6ed2aab01b0bc88f
+
+[2025-12-04 15:10:26] event_type: checkout.session.completed
+
+[2025-12-04 15:10:26] session_metadata: Array
+(
+    [plan_id] => 2
+    [plan_code] => pro
+    [plan_name] => Basic
+    [tenant_nome] => Pink glamour
+    [shop_nome] => Pink glamour
+    [admin_nome] => Pamela Silva Rodrigues de Paula
+    [admin_email] => pamelasilvadepaula90@gmail.com
+    [admin_tel] => 12996309293
+    [stripe_subscription_id] => sub_1SadEdK6qGecE3oLZgxMtGWo
+    [stripe_customer_id] => cus_TXifFXdIcJ3nNx
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-04 15:10:26] success: Array
+(
+    [tenant_id] => 3
+    [shop_id] => 3
+    [admin_id] => 3
+    [subscription_id] => 3
+    [invoice_id] => 30
+    [period_end] => 2026-01-04 15:10:26
+)
+
+
+[2025-12-04 15:14:40] raw_payload: {
+  "id": "evt_1SadImK6qGecE3oLQeXSClSB",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764857676,
+  "data": {
+    "object": {
+      "id": "cs_test_a1LHXfFGRLKya1bjicio9AHaOifFsxMIPjuHWx1D4pou6xThMFRk64G9zq",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-5-v108320aleky@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764857649,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TXikYBtIhLC0hH",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "v108320aleky@gmail.com",
+        "individual_name": null,
+        "name": "V10",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "v108320aleky@gmail.com",
+      "discounts": [],
+      "expires_at": 1764944049,
+      "invoice": "in_1SadIiK6qGecE3oLU2R7pm9f",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "admin_telefone": "12981964272",
+        "v10_source": "home.php_modal",
+        "admin_senha": "Estrela.123",
+        "admin_nome": "V10",
+        "plan_id": "5",
+        "v10_plan_id": "5",
+        "plan_code": "basic",
+        "tenant_nome": "V10",
+        "admin_email": "v108320aleky@gmail.com",
+        "shop_name": "V10",
+        "plan_name": "Pro"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1SadIkK6qGecE3oLaJd7sbGt",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-04 15:14:40] sig_header: t=1764857676,v1=33228a116c4964dc9411efb2ac1a641880ca5ab96d114efc2ba87419ddb1cc93,v0=3d6dec8ff5a6d14ff6e7882849e7aff56f6b892544932d1202b4751512fe416b
+
+[2025-12-04 15:14:40] event_type: checkout.session.completed
+
+[2025-12-04 15:14:40] session_metadata: Array
+(
+    [plan_id] => 5
+    [plan_code] => basic
+    [plan_name] => Pro
+    [tenant_nome] => V10
+    [shop_nome] => V10
+    [admin_nome] => V10
+    [admin_email] => v108320aleky@gmail.com
+    [admin_tel] => 12981964272
+    [stripe_subscription_id] => sub_1SadIkK6qGecE3oLaJd7sbGt
+    [stripe_customer_id] => cus_TXikYBtIhLC0hH
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-04 15:14:40] success: Array
+(
+    [tenant_id] => 4
+    [shop_id] => 4
+    [admin_id] => 4
+    [subscription_id] => 4
+    [invoice_id] => 31
+    [period_end] => 2026-01-04 15:14:40
+)
+
+
+[2025-12-05 19:17:11] raw_payload: {
+  "id": "evt_1Sb3Z5K6qGecE3oL44dUm3e9",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764958631,
+  "data": {
+    "object": {
+      "id": "cs_test_a1SeQjsRC7rHXp9qu5LiyzEmgPxUMAWqlhdmlKsxEgjjhCwCsCRPdhAf7j",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-2-teste@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764958609,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TY9sjG47mVdr1S",
+      "customer_account": null,
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "teste@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "teste@gmail.com",
+      "discounts": [],
+      "expires_at": 1765045008,
+      "invoice": "in_1Sb3Z1K6qGecE3oLFXW0IdKC",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "Basic",
+        "v10_source": "home.php_modal",
+        "admin_senha": "31335581d",
+        "admin_nome": "Teste",
+        "plan_id": "2",
+        "v10_plan_id": "2",
+        "plan_code": "pro",
+        "admin_email": "teste@gmail.com",
+        "tenant_nome": "Teste",
+        "shop_name": "Teste",
+        "admin_telefone": "12997377620"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1Sb3Z3K6qGecE3oLLXyP4DH6",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-05 19:17:11] sig_header: t=1764958631,v1=654a24332006ad01eb2c6887c26a8e0e8d0a620f743d061ab79f4456944992af,v0=e8346b31c95eeb7fdd22d4996add0355c3f706be712d7b24af8d1a3b823701f5
+
+[2025-12-05 19:17:11] event_type: checkout.session.completed
+
+[2025-12-05 19:17:11] session_metadata: Array
+(
+    [plan_id] => 2
+    [plan_code] => pro
+    [plan_name] => Basic
+    [tenant_nome] => Teste
+    [shop_nome] => Teste
+    [admin_nome] => Teste
+    [admin_email] => teste@gmail.com
+    [admin_tel] => 12997377620
+    [stripe_subscription_id] => sub_1Sb3Z3K6qGecE3oLLXyP4DH6
+    [stripe_customer_id] => cus_TY9sjG47mVdr1S
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-05 19:17:11] success: Array
+(
+    [tenant_id] => 5
+    [shop_id] => 5
+    [admin_id] => 5
+    [subscription_id] => 5
+    [invoice_id] => 32
+    [period_end] => 2026-01-05 19:17:11
+)
+
+
+[2025-12-05 21:15:28] raw_payload: {
+  "id": "evt_1Sb5PWK6qGecE3oLdyVf5JHQ",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764965726,
+  "data": {
+    "object": {
+      "id": "cs_test_a1ANfnfOTPKb0GbiENW0aiZSrgGhkp2nPi28mZbXqEQI0oP6n6rc4Sknw1",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-2-jvassistencia03@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764965706,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TYBnLvpz1tZCAi",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "jvassistencia03@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "jvassistencia03@gmail.com",
+      "discounts": [],
+      "expires_at": 1765052105,
+      "invoice": "in_1Sb5PSK6qGecE3oLUp2JZh8g",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "admin_telefone": "",
+        "admin_nome": "Marcos Te",
+        "admin_senha": "admin123",
+        "v10_source": "home.php_modal",
+        "plan_code": "pro",
+        "v10_plan_id": "2",
+        "plan_id": "2",
+        "tenant_nome": "Marcos Te",
+        "admin_email": "jvassistencia03@gmail.com",
+        "shop_name": "",
+        "plan_name": "Basic"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1Sb5PUK6qGecE3oLqGYNMpxk",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-05 21:15:28] sig_header: t=1764965727,v1=09748e915ec51c43660b1846f7b22da58ec9a7bf8b1b464397a6f4407496a9b0,v0=38462acc82a8246cc27bf1d0a676bfc464e86993b65cc0de07537648270c0428
+
+[2025-12-05 21:15:28] event_type: checkout.session.completed
+
+[2025-12-05 21:15:28] session_metadata: Array
+(
+    [plan_id] => 2
+    [plan_code] => pro
+    [plan_name] => Basic
+    [tenant_nome] => Marcos Te
+    [shop_nome] => Marcos Te
+    [admin_nome] => Marcos Te
+    [admin_email] => jvassistencia03@gmail.com
+    [admin_tel] => 
+    [stripe_subscription_id] => sub_1Sb5PUK6qGecE3oLqGYNMpxk
+    [stripe_customer_id] => cus_TYBnLvpz1tZCAi
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-05 21:15:28] success: Array
+(
+    [tenant_id] => 6
+    [shop_id] => 6
+    [admin_id] => 6
+    [subscription_id] => 6
+    [invoice_id] => 33
+    [period_end] => 2026-01-05 21:15:28
+)
+
+
+[2025-12-05 21:25:23] raw_payload: {
+  "id": "evt_1Sb5Z9K6qGecE3oLjtODmyjj",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764966323,
+  "data": {
+    "object": {
+      "id": "cs_test_a1UfwwlgnC3hefyDatA2BveUmamKk8zq7JbvBgmE63rdzFP1cIHnZC5Am7",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-6-andersonmarcoscardoso9@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764966307,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TYBwq1uvyPRAJm",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "andersonmarcoscardoso9@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "andersonmarcoscardoso9@gmail.com",
+      "discounts": [],
+      "expires_at": 1765052707,
+      "invoice": "in_1Sb5Z6K6qGecE3oLLx8aooHg",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "Premium",
+        "v10_source": "home.php_modal",
+        "admin_senha": "admin123",
+        "admin_nome": "Anderson",
+        "plan_id": "6",
+        "v10_plan_id": "6",
+        "plan_code": "premium",
+        "admin_email": "andersonmarcoscardoso9@gmail.com",
+        "tenant_nome": "Anderson",
+        "shop_name": "",
+        "admin_telefone": ""
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1Sb5Z7K6qGecE3oL5zUAJeIx",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-05 21:25:23] sig_header: t=1764966323,v1=4f338d198926036b11e97a08a45d84acfc0ba1ef79154b601e82fae786231568,v0=7b95427ef0684bae8d64e2e50b3469f8b438ce53347f001146b827962cdc0992
+
+[2025-12-05 21:25:23] event_type: checkout.session.completed
+
+[2025-12-05 21:25:23] session_metadata: Array
+(
+    [plan_id] => 6
+    [plan_code] => premium
+    [plan_name] => Premium
+    [tenant_nome] => Anderson
+    [shop_nome] => Anderson
+    [admin_nome] => Anderson
+    [admin_email] => andersonmarcoscardoso9@gmail.com
+    [admin_tel] => 
+    [stripe_subscription_id] => sub_1Sb5Z7K6qGecE3oL5zUAJeIx
+    [stripe_customer_id] => cus_TYBwq1uvyPRAJm
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-05 21:25:23] success: Array
+(
+    [tenant_id] => 7
+    [shop_id] => 7
+    [admin_id] => 7
+    [subscription_id] => 7
+    [invoice_id] => 34
+    [period_end] => 2026-01-05 21:25:23
+)
+
+
+[2025-12-05 21:58:13] raw_payload: {
+  "id": "evt_1Sb64vK6qGecE3oL6ZRAtCwW",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764968293,
+  "data": {
+    "object": {
+      "id": "cs_test_a1sIncN4oafmjAZOdnvetMwx4wAv4CANHF1w1hF8X3wWNz1gqz1L7Pahyg",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-6-v10atendimento@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764968254,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TYCTULoPvsuBEK",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "v10atendimento@gmail.com",
+        "individual_name": null,
+        "name": "v10 lojas",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "v10atendimento@gmail.com",
+      "discounts": [],
+      "expires_at": 1765054654,
+      "invoice": "in_1Sb64rK6qGecE3oL642kJ41w",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "admin_telefone": "1231324182",
+        "admin_nome": "V10 loja 2",
+        "admin_senha": "admin123",
+        "v10_source": "home.php_modal",
+        "plan_id": "6",
+        "v10_plan_id": "6",
+        "plan_code": "premium",
+        "tenant_nome": "V10 2",
+        "admin_email": "v10atendimento@gmail.com",
+        "shop_name": "V10 2",
+        "plan_name": "Premium"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1Sb64tK6qGecE3oLcgVp9z2w",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-05 21:58:13] sig_header: t=1764968293,v1=7bd062b3fd49b70184d31194bd9efdd719c6c3d42d45afbe5fc75c51c19d2da2,v0=84080a83fcb85cecf2c30decfd154169ffa14034fbca8437bd5775d3f2fe6e54
+
+[2025-12-05 21:58:13] event_type: checkout.session.completed
+
+[2025-12-05 21:58:13] session_metadata: Array
+(
+    [plan_id] => 6
+    [plan_code] => premium
+    [plan_name] => Premium
+    [tenant_nome] => V10 2
+    [shop_nome] => V10 2
+    [admin_nome] => V10 loja 2
+    [admin_email] => v10atendimento@gmail.com
+    [admin_tel] => 1231324182
+    [stripe_subscription_id] => sub_1Sb64tK6qGecE3oLcgVp9z2w
+    [stripe_customer_id] => cus_TYCTULoPvsuBEK
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-05 21:58:13] success: Array
+(
+    [tenant_id] => 8
+    [shop_id] => 8
+    [admin_id] => 8
+    [subscription_id] => 8
+    [invoice_id] => 35
+    [period_end] => 2026-01-05 21:58:13
+)
+
+
+[2025-12-05 22:00:02] raw_payload: {
+  "id": "evt_1Sb66gK6qGecE3oL9VzV3n08",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764968402,
+  "data": {
+    "object": {
+      "id": "cs_test_a1yblTdFWj3mQcuRr4kiRH5U8Juwf2PIei2DfKkWIwqyuPRMy8znaOSABn",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-6-jooao.20marcelo@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764968382,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TYCVw8z10imOGd",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "jooao.20marcelo@gmail.com",
+        "individual_name": null,
+        "name": "joao marcelo",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "jooao.20marcelo@gmail.com",
+      "discounts": [],
+      "expires_at": 1765054782,
+      "invoice": "in_1Sb66cK6qGecE3oLT7QJ2ZzX",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "admin_telefone": "",
+        "admin_nome": "joao",
+        "admin_senha": "admin123",
+        "v10_source": "home.php_modal",
+        "plan_id": "6",
+        "v10_plan_id": "6",
+        "plan_code": "premium",
+        "tenant_nome": "Joao",
+        "admin_email": "jooao.20marcelo@gmail.com",
+        "shop_name": "Joao",
+        "plan_name": "Premium"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1Sb66eK6qGecE3oLjIs6gtzM",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-05 22:00:02] sig_header: t=1764968403,v1=45d786c68ecf4b10d5dbfcc812586d4f3fbb7c8cf0b513ca62e038c533e7e320,v0=d317685c34957d66025ec46e13a69b076d374c1317c7ffff2dbddd73f967a268
+
+[2025-12-05 22:00:03] event_type: checkout.session.completed
+
+[2025-12-05 22:00:03] session_metadata: Array
+(
+    [plan_id] => 6
+    [plan_code] => premium
+    [plan_name] => Premium
+    [tenant_nome] => Joao
+    [shop_nome] => Joao
+    [admin_nome] => joao
+    [admin_email] => jooao.20marcelo@gmail.com
+    [admin_tel] => 
+    [stripe_subscription_id] => sub_1Sb66eK6qGecE3oLjIs6gtzM
+    [stripe_customer_id] => cus_TYCVw8z10imOGd
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-05 22:00:03] success: Array
+(
+    [tenant_id] => 9
+    [shop_id] => 9
+    [admin_id] => 9
+    [subscription_id] => 9
+    [invoice_id] => 36
+    [period_end] => 2026-01-05 22:00:03
+)
+
+
+[2025-12-05 22:13:56] raw_payload: {
+  "id": "evt_1Sb6K8K6qGecE3oLj7ioNHdB",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764969236,
+  "data": {
+    "object": {
+      "id": "cs_test_a1wZzvjbICCtNvztCFvoYUAfVQrdxI40i7l6jknUvf6I0FSv4XwUChNP6N",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-2-lucasnet2005@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764969221,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TYCjwZEHDVCVTr",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "lucasnet2005@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "lucasnet2005@gmail.com",
+      "discounts": [],
+      "expires_at": 1765055621,
+      "invoice": "in_1Sb6K4K6qGecE3oLzoMjWn8t",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "admin_telefone": "",
+        "admin_nome": "Lucas",
+        "admin_senha": "admin123",
+        "v10_source": "home.php_modal",
+        "plan_id": "2",
+        "v10_plan_id": "2",
+        "plan_code": "pro",
+        "tenant_nome": "Lucas",
+        "admin_email": "lucasnet2005@gmail.com",
+        "shop_name": "",
+        "plan_name": "Basic"
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1Sb6K6K6qGecE3oLLeNhDOo9",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-05 22:13:56] sig_header: t=1764969236,v1=5eaa012dd6cfd0ec6f3e9a76a55f3a273d64ac611d24285194faef15d8d62cbb,v0=7b86d447f5b3a28d5bc37ab06c19105e75f2228d193795c2ac210ae17f7195c5
+
+[2025-12-05 22:13:56] event_type: checkout.session.completed
+
+[2025-12-05 22:13:56] session_metadata: Array
+(
+    [plan_id] => 2
+    [plan_code] => pro
+    [plan_name] => Basic
+    [tenant_nome] => Lucas
+    [shop_nome] => Lucas
+    [admin_nome] => Lucas
+    [admin_email] => lucasnet2005@gmail.com
+    [admin_tel] => 
+    [stripe_subscription_id] => sub_1Sb6K6K6qGecE3oLLeNhDOo9
+    [stripe_customer_id] => cus_TYCjwZEHDVCVTr
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-05 22:13:56] success: Array
+(
+    [tenant_id] => 10
+    [shop_id] => 10
+    [admin_id] => 10
+    [subscription_id] => 10
+    [invoice_id] => 37
+    [period_end] => 2026-01-05 22:13:56
+)
+
+
+[2025-12-05 22:15:01] raw_payload: {
+  "id": "evt_1Sb6LBK6qGecE3oLiet9VQv5",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764969301,
+  "data": {
+    "object": {
+      "id": "cs_test_a1eSyYjcikPqJQRP6RO0YQYiVfoTVPob6hWpwUNwI0qqJj0NHV7nNyO79E",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-6-Jooao.20marcelo@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764969287,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TYCkxxAIPy4KWw",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "Jooao.20marcelo@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "Jooao.20marcelo@gmail.com",
+      "discounts": [],
+      "expires_at": 1765055687,
+      "invoice": "in_1Sb6L8K6qGecE3oLxfLCXSNY",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "Premium",
+        "admin_nome": "João Marcelo",
+        "admin_senha": "admin123",
+        "v10_source": "home.php_modal",
+        "plan_code": "premium",
+        "v10_plan_id": "6",
+        "plan_id": "6",
+        "admin_email": "Jooao.20marcelo@gmail.com",
+        "tenant_nome": "João Marcelo",
+        "shop_name": "",
+        "admin_telefone": ""
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1Sb6LAK6qGecE3oLHPQ8CKxq",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-05 22:15:01] sig_header: t=1764969301,v1=8dc2b471937a09d7cefe56f8df1e6a3f1742477e070901d671036c9d0fbfb218,v0=f8ed00fbcbb5b4cfb3e06ff48e02b3fe82612398049fad255d23b6277884bb68
+
+[2025-12-05 22:15:01] event_type: checkout.session.completed
+
+[2025-12-05 22:15:01] session_metadata: Array
+(
+    [plan_id] => 6
+    [plan_code] => premium
+    [plan_name] => Premium
+    [tenant_nome] => João Marcelo
+    [shop_nome] => João Marcelo
+    [admin_nome] => João Marcelo
+    [admin_email] => Jooao.20marcelo@gmail.com
+    [admin_tel] => 
+    [stripe_subscription_id] => sub_1Sb6LAK6qGecE3oLHPQ8CKxq
+    [stripe_customer_id] => cus_TYCkxxAIPy4KWw
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-05 22:15:01] ja_existe: Array
+(
+    [login_id] => 9
+    [tenant_id] => 9
+    [email] => Jooao.20marcelo@gmail.com
+)
+
+
+[2025-12-05 22:16:02] raw_payload: {
+  "id": "evt_1Sb6MAK6qGecE3oLlMjFnAOz",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1764969362,
+  "data": {
+    "object": {
+      "id": "cs_test_a1oTMctbv7uQSQDJw6I6dEResVMEFllKNFY1hyMAA8AHA09eAyzyLRkFk0",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-6-criscelnovo88@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1764969346,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TYClpqH3nL71ir",
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "criscelnovo88@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "criscelnovo88@gmail.com",
+      "discounts": [],
+      "expires_at": 1765055746,
+      "invoice": "in_1Sb6M6K6qGecE3oLrUBiXU4V",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "Premium",
+        "admin_nome": "Cris",
+        "admin_senha": "admin123",
+        "v10_source": "home.php_modal",
+        "plan_id": "6",
+        "v10_plan_id": "6",
+        "plan_code": "premium",
+        "admin_email": "criscelnovo88@gmail.com",
+        "tenant_nome": "Cris",
+        "shop_name": "",
+        "admin_telefone": ""
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1Sb6M9K6qGecE3oLNKOsas6o",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-05 22:16:02] sig_header: t=1764969362,v1=5a5eb26adbe8f83af538252fc62321f4ccd410628e237d43ec08036aa89d0108,v0=df05cf66f81376a44b3538041526f808279b1e00b177b32de6e6de3a7de6b63b
+
+[2025-12-05 22:16:02] event_type: checkout.session.completed
+
+[2025-12-05 22:16:02] session_metadata: Array
+(
+    [plan_id] => 6
+    [plan_code] => premium
+    [plan_name] => Premium
+    [tenant_nome] => Cris
+    [shop_nome] => Cris
+    [admin_nome] => Cris
+    [admin_email] => criscelnovo88@gmail.com
+    [admin_tel] => 
+    [stripe_subscription_id] => sub_1Sb6M9K6qGecE3oLNKOsas6o
+    [stripe_customer_id] => cus_TYClpqH3nL71ir
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-05 22:16:02] success: Array
+(
+    [tenant_id] => 11
+    [shop_id] => 11
+    [admin_id] => 11
+    [subscription_id] => 11
+    [invoice_id] => 38
+    [period_end] => 2026-01-05 22:16:02
+)
+
+
+[2025-12-06 13:56:53] raw_payload: {
+  "id": "evt_1SbL2cK6qGecE3oLDVu1PAwO",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1765025810,
+  "data": {
+    "object": {
+      "id": "cs_test_a1I9sKOKjQCEP2cjgvafTCixDtbOupGfvcxBQQ0RxY3hY6ahHsm65mfOel",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 1000,
+      "amount_total": 1000,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-2-awtecguara@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1765025760,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_TYRwFEpvyIuzZv",
+      "customer_account": null,
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "awtecguara@gmail.com",
+        "individual_name": null,
+        "name": "123",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "awtecguara@gmail.com",
+      "discounts": [],
+      "expires_at": 1765112160,
+      "invoice": "in_1SbL2ZK6qGecE3oLc1BIU7um",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "Basic",
+        "admin_nome": "alehandro",
+        "admin_senha": "admin123",
+        "v10_source": "home.php_modal",
+        "plan_id": "2",
+        "v10_plan_id": "2",
+        "plan_code": "pro",
+        "admin_email": "awtecguara@gmail.com",
+        "tenant_nome": "alehandro",
+        "shop_name": "",
+        "admin_telefone": ""
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1SbL2bK6qGecE3oLhGd1zjNM",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2025-12-06 13:56:53] sig_header: t=1765025810,v1=96d396a0ccc4fcd738106f897109e5e99bb30b31286b7e5c49a60eab2e42eca6,v0=7b166fe0041afbbf81a2027ce1672b92f3cb807f565807ffb60cfed9f68b4652
+
+[2025-12-06 13:56:53] event_type: checkout.session.completed
+
+[2025-12-06 13:56:53] session_metadata: Array
+(
+    [plan_id] => 2
+    [plan_code] => pro
+    [plan_name] => Basic
+    [tenant_nome] => alehandro
+    [shop_nome] => alehandro
+    [admin_nome] => alehandro
+    [admin_email] => awtecguara@gmail.com
+    [admin_tel] => 
+    [stripe_subscription_id] => sub_1SbL2bK6qGecE3oLhGd1zjNM
+    [stripe_customer_id] => cus_TYRwFEpvyIuzZv
+    [stripe_payment_intent] => 
+)
+
+
+[2025-12-06 13:56:53] success: Array
+(
+    [tenant_id] => 12
+    [shop_id] => 12
+    [admin_id] => 12
+    [subscription_id] => 12
+    [invoice_id] => 39
+    [period_end] => 2026-01-06 13:56:53
+)
+
+
+[2026-02-20 21:53:46] raw_payload: {
+  "id": "evt_1T30hpK6qGecE3oLajL8ZhlP",
+  "object": "event",
+  "api_version": "2025-11-17.clover",
+  "created": 1771620825,
+  "data": {
+    "object": {
+      "id": "cs_test_a1ObtvP4uTlV07htN0BVSiG4MTkORoxVmJoBLvbk0NDiUl36LdBlrIv8i9",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": true
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 3490,
+      "amount_total": 3490,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Área restrita de V10 OS",
+        "font_family": "default",
+        "icon": null,
+        "logo": null
+      },
+      "cancel_url": "http://v10aleky.com.br/os/home.php?plano_cancelado=1",
+      "client_reference_id": "v10-plan-6-o.luizpedro2706@gmail.com",
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1771620797,
+      "currency": "brl",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": "cus_U12ntaBZYwcAFj",
+      "customer_account": null,
+      "customer_creation": "always",
+      "customer_details": {
+        "address": {
+          "city": null,
+          "country": "BR",
+          "line1": null,
+          "line2": null,
+          "postal_code": null,
+          "state": null
+        },
+        "business_name": null,
+        "email": "o.luizpedro2706@gmail.com",
+        "individual_name": null,
+        "name": "Daniel",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "o.luizpedro2706@gmail.com",
+      "discounts": [],
+      "expires_at": 1771707197,
+      "invoice": "in_1T30hmK6qGecE3oL713HT3JQ",
+      "invoice_creation": null,
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_name": "V10 OS (Mensal)",
+        "admin_nome": "LP",
+        "admin_senha": "admin123",
+        "v10_source": "home.php_modal",
+        "plan_id": "6",
+        "v10_plan_id": "6",
+        "plan_code": "V10 OS (Mensal)",
+        "tenant_nome": "LP",
+        "admin_email": "o.luizpedro2706@gmail.com",
+        "shop_name": "LP",
+        "admin_telefone": ""
+      },
+      "mode": "subscription",
+      "origin_context": null,
+      "payment_intent": null,
+      "payment_link": null,
+      "payment_method_collection": "always",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": {
+        "allow_redisplay_filters": [
+          "always"
+        ],
+        "payment_method_remove": "disabled",
+        "payment_method_save": null
+      },
+      "setup_intent": null,
+      "shipping_address_collection": null,
+      "shipping_cost": null,
+      "shipping_options": [],
+      "status": "complete",
+      "submit_type": null,
+      "subscription": "sub_1T30hoK6qGecE3oLQBI7cZwU",
+      "success_url": "http://v10aleky.com.br/os/assinatura_retorno.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+
+[2026-02-20 21:53:46] sig_header: t=1771620825,v1=cca17ef4773430be7de9ad4f5ffec59e8799d70b555c034417278591616ea9df,v0=3638c06bfa65264c796133b3e38c1d5e5efc1302a1c3470ebaf883568fab9717
+
+[2026-02-20 21:53:46] event_type: checkout.session.completed
+
+[2026-02-20 21:53:46] session_metadata: Array
+(
+    [plan_id] => 6
+    [plan_code] => V10 OS (Mensal)
+    [plan_name] => V10 OS (Mensal)
+    [tenant_nome] => LP
+    [shop_nome] => LP
+    [admin_nome] => LP
+    [admin_email] => o.luizpedro2706@gmail.com
+    [admin_tel] => 
+    [stripe_subscription_id] => sub_1T30hoK6qGecE3oLQBI7cZwU
+    [stripe_customer_id] => cus_U12ntaBZYwcAFj
+    [stripe_payment_intent] => 
+)
+
+
+[2026-02-20 21:53:46] success: Array
+(
+    [tenant_id] => 13
+    [shop_id] => 13
+    [admin_id] => 16
+    [subscription_id] => 13
+    [invoice_id] => 40
+    [period_end] => 2026-03-20 21:53:46
+)
+
+

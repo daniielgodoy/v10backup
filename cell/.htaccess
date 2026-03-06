@@ -1,0 +1,16 @@
+# Ativa o mod_rewrite
+RewriteEngine On
+
+# 1) Redireciona /index ou /index.php para a raiz (/)
+RewriteCond %{THE_REQUEST} \s/+index(?:\.php)?\s [NC]
+RewriteRule ^index(?:\.php)?$ / [R=301,L]
+
+# 2) Se o arquivo ou diretório existir, não reescreve
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 3) URL sem extensão -> .php
+# /login    -> login.php
+# /clientes -> clientes.php
+RewriteRule ^([A-Za-z0-9_-]+)/?$ $1.php [L,QSA]

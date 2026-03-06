@@ -1,0 +1,771 @@
+.modal {
+  display: none; /* 🔹 garante que inicie escondido */
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+.modal-content {
+  background: #fff;
+  color: #333;
+  border-radius: 16px;
+  padding: 30px;
+  width: 750px;
+  max-width: 95vw;
+  box-shadow: 0 0 25px rgba(0,0,0,0.3);
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+  transform-origin: center center;
+  animation: fadeIn 0.3s ease;
+  transition: transform 0.2s ease;
+}
+
+/* Animação suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Deixa responsivo na largura */
+@media (max-width: 600px) {
+  .modal-content {
+    width: 95vw;
+    padding: 20px;
+    border-radius: 10px;
+  }
+}
+
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+}
+.close-btn:hover { color: #f44336; }
+
+.os-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.os-header .os-numero {
+  display: inline-block;
+  background: #cfe8ff;
+  color: #333;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.os-header h2 {
+  color: #d32f2f;
+  margin-top: 8px;
+  margin-bottom: 5px;
+}
+.os-header p {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 3px 0;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+.form-group input,
+.form-group textarea {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+.aviso-vermelho {
+  color: #d32f2f;
+  font-weight: bold;
+  text-align: center;
+  margin: 15px 0 10px 0;
+}
+
+.assinatura {
+  text-align: center;
+  font-size: 13px;
+  margin-bottom: 15px;
+  color: #555;
+}
+
+.btn-submit {
+  display: block;
+  width: 100%;
+  background: #1976d2;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-submit:hover {
+  background: #0d47a1;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+/* Campo de senha estilo padrão Android */
+.senha-pattern {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.senha-pattern label {
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.pattern-dots {
+  display: grid;
+  grid-template-columns: repeat(3, 10px);
+  grid-template-rows: repeat(3, 10px);
+  gap: 8px;
+  margin-left: 5px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #333;
+}
+
+/* Linha da senha */
+.senha-linha {
+  margin-top: 10px;
+  width: 100%;
+}
+
+/* Tudo na mesma linha */
+.senha-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  width: 100%;
+}
+
+/* Label "Senha:" */
+.senha-row label {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Canvas 90x90 */
+#patternCanvas {
+  background: #fafafa;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: crosshair;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+}
+
+/* Campo de senha escrita */
+#senhaEscrita {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: #333;
+  height: 35px;
+  width: 180px;
+}
+#senhaEscrita::placeholder {
+  color: #888;
+}
+
+/* Grupo de checkboxes */
+.senha-checks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 5px;
+}
+
+/* Checkbox elegante */
+.check-elegante {
+  position: relative;
+  padding-left: 24px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+
+/* Esconde o checkbox padrão */
+.check-elegante input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Novo estilo do quadradinho */
+.check-elegante .checkmark {
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  background-color: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  transition: 0.2s;
+}
+
+/* Hover */
+.check-elegante:hover input ~ .checkmark {
+  background-color: #e0e0e0;
+}
+
+/* Quando marcado */
+.check-elegante input:checked ~ .checkmark {
+  background-color: #1976d2;
+  border-color: #1565c0;
+}
+
+/* Marcado (símbolo de ✓) */
+.check-elegante .checkmark::after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.check-elegante input:checked ~ .checkmark::after {
+  display: block;
+}
+
+.check-elegante .checkmark::after {
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Aviso de multa */
+.aviso-multa {
+  color: #b71c1c;
+  font-weight: 500;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 5px 0 15px 0;
+}
+
+/* Modal de seleção de pagamento */
+.modal-pagamento {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-pagamento-content {
+  background: #1f2329;
+  border: 1px solid #2e343d;
+  padding: 20px 25px;
+  border-radius: 10px;
+  text-align: center;
+  width: 280px;
+  color: #fff;
+}
+
+.modal-pagamento-content h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #add8ec;
+}
+
+.modal-pagamento-content select {
+  width: 100%;
+  padding: 6px;
+  border-radius: 5px;
+  border: 1px solid #3a3f47;
+  background: #2a2f36;
+  color: #fff;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.confirm-btn, .cancel-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.confirm-btn {
+  background: #4caf50;
+  color: #fff;
+}
+
+.cancel-btn {
+  background: #f44336;
+  color: #fff;
+}
+/* 4 campos na mesma linha (quebra em 2x2 no mobile) */
+.form-row.form-row-pagamentos{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px,1fr));
+  gap: 12px;
+}
+@media (max-width: 900px){
+  .form-row.form-row-pagamentos{
+    grid-template-columns: repeat(2, minmax(120px,1fr));
+  }
+}
+.form-row.form-row-pagamentos .form-group input{
+  text-align: right;
+}
+/* === LIGHT THEME === */
+html[data-theme="light"] .modal{ background: rgba(15,23,42,.35); }
+html[data-theme="light"] .modal-content{
+  background: #f8f9fc; color:#0f172a; border:1px solid rgba(15,23,42,.12);
+  box-shadow: 0 10px 28px rgba(2,6,23,.10);
+}
+html[data-theme="light"] .close-btn{ color:#0f172a; }
+html[data-theme="light"] .os-header .os-numero{ background:#e7ecf6; color:#0f172a; }
+html[data-theme="light"] .form-group input,
+html[data-theme="light"] .form-group textarea{
+  background:#eef2f7; border:1px solid rgba(15,23,42,.18); color:#0f172a;
+}
+html[data-theme="light"] #patternCanvas{ background:#eef2f7; border:1px solid rgba(15,23,42,.18); }
+html[data-theme="light"] .dot{ background:#475569; }
+html[data-theme="light"] #senhaEscrita{ background:#eef2f7; border:1px solid rgba(15,23,42,.18); color:#0f172a; }
+
+html[data-theme="light"] .modal-pagamento-content{
+  background:#f8f9fc; border:1px solid rgba(15,23,42,.12); color:#0f172a;
+}
+html[data-theme="light"] .styled-select{
+  background:#eef2f7; border:1px solid rgba(15,23,42,.18); color:#0f172a;
+}
+html[data-theme="light"] .valor-box{
+  background:#eef1f6; border:1px solid rgba(15,23,42,.12);
+}
+/* =========================================================
+   MODAL ADD OS — MOBILE REFEITO DO ZERO (SEM CORTES)
+   Alvo: #modalAddServico (não afeta outros modais)
+========================================================= */
+
+/* ===== BASE (desktop/tablet) — mantém sua estética mas sem cortes ===== */
+#modalAddServico.modal{
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+
+  /* centraliza no desktop */
+  justify-content: center;
+  align-items: center;
+
+  /* permite scroll se precisar */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+}
+
+#modalAddServico .modal-content{
+  background: #fff;
+  color: #333;
+  border-radius: 16px;
+  padding: 30px;
+  width: 750px;
+  max-width: 95vw;
+
+  position: relative;
+  font-family: "Poppins", sans-serif;
+  transform-origin: center center;
+
+  /* deixa rolar se estourar altura */
+  max-height: 92vh;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+
+  animation: osFadeIn .25s ease;
+  transition: transform .2s ease;
+}
+
+@keyframes osFadeIn{
+  from{ opacity:0; transform:scale(.96); }
+  to{ opacity:1; transform:scale(1); }
+}
+
+/* close desktop */
+#modalAddServico .close-btn{
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+}
+#modalAddServico .close-btn:hover{ color:#f44336; }
+
+/* =========================================================
+   MOBILE FULLSCREEN (refeito)
+========================================================= */
+@media (max-width: 768px){
+
+  /* overlay vira “container” sem padding pra não cortar */
+  #modalAddServico.modal{
+    padding: 0;
+    align-items: flex-start;
+    justify-content: flex-start;
+    background: rgba(0,0,0,0.7);
+    overflow: hidden; /* o scroll fica no conteúdo */
+  }
+
+  /* modal content vira tela inteira rolável */
+  #modalAddServico .modal-content{
+    width: 100vw;
+    height: 100dvh;         /* viewport real do celular */
+    max-width: 100vw;
+    max-height: 100dvh;
+
+    border-radius: 0;
+    padding:
+      calc(env(safe-area-inset-top) + 14px)
+      14px
+      calc(env(safe-area-inset-bottom) + 22px);
+
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    /* garante zero scale no mobile */
+    transform: none !important;
+
+    animation: osSlideUp .22s ease;
+  }
+
+  @keyframes osSlideUp{
+    from{ opacity:0; transform:translateY(6%); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* close fixo no topo (sempre visível) */
+  #modalAddServico .close-btn{
+    position: fixed;
+    top: calc(env(safe-area-inset-top) + 8px);
+    right: 10px;
+    z-index: 2000;
+
+    font-size: 34px;
+    line-height: 1;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.85);
+    color: #111;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+  html[data-theme="dark"] #modalAddServico .close-btn{
+    background: rgba(35,40,50,0.9);
+    color: #fff;
+  }
+
+  /* Cabeçalho mais compacto no mobile */
+  #modalAddServico .os-header{
+    text-align: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(0,0,0,0.15);
+  }
+  html[data-theme="dark"] #modalAddServico .os-header{
+    border-bottom-color: rgba(255,255,255,0.12);
+  }
+  #modalAddServico .os-header h2{
+    font-size: 20px;
+    margin: 6px 0 4px;
+  }
+  #modalAddServico .os-header p{
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  #modalAddServico .os-header .os-numero{
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 7px;
+  }
+
+  /* Form em coluna única (sem ficar esmagado) */
+  #modalAddServico .form-row{
+    flex-direction: column;
+    gap: 8px;
+  }
+  #modalAddServico .form-group{
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  #modalAddServico .form-group label{
+    font-size: 13.5px;
+  }
+
+  /* inputs grandes e sem zoom iOS */
+  #modalAddServico .form-group input,
+  #modalAddServico .form-group textarea{
+    font-size: 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+  }
+
+  /* Pagamentos (se usar form-row-pagamentos aqui) vira 2x2 no mobile */
+  #modalAddServico .form-row.form-row-pagamentos{
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 10px;
+  }
+
+  /* ===== SENHA / PADRÃO ANDROID — reorganizado pra caber bonito ===== */
+  #modalAddServico .senha-row{
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  #modalAddServico .senha-row label{
+    width: 100%;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  /* canvas maior e coerente com JS (130x130) */
+  #modalAddServico #patternCanvas{
+    width: 130px;
+    height: 130px;
+    border-radius: 10px;
+  }
+
+  /* senha escrita ocupa linha inteira */
+  #modalAddServico #senhaEscrita{
+    width: 100%;
+    height: 40px;
+    font-size: 15px;
+  }
+
+  /* checkboxes em 2 colunas suaves */
+  #modalAddServico .senha-checks{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0;
+  }
+  #modalAddServico .check-elegante{
+    font-size: 14px;
+  }
+
+  /* avisos mais legíveis */
+  #modalAddServico .aviso-vermelho,
+  #modalAddServico .aviso-multa{
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 10px 0;
+  }
+
+  /* botão salvar bem grande (dedão) */
+  #modalAddServico .btn-submit{
+    font-size: 16px;
+    padding: 14px 12px;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+}
+
+/* =========================================================
+   DARK/LIGHT theme aplicados só ao modal OS
+========================================================= */
+html[data-theme="dark"] #modalAddServico .modal-content{
+  background:#232832;
+  color:#e8edf2;
+  border:1px solid #2e343d;
+}
+html[data-theme="dark"] #modalAddServico .os-header .os-numero{
+  background:#2b3038;
+  color:#e8edf2;
+}
+html[data-theme="dark"] #modalAddServico .form-group input,
+html[data-theme="dark"] #modalAddServico .form-group textarea{
+  background:#1f2329;
+  border:1px solid #2e343d;
+  color:#e8edf2;
+}
+html[data-theme="dark"] #modalAddServico #patternCanvas{
+  background:#1f2329;
+  border:1px solid #2e343d;
+}
+html[data-theme="dark"] #modalAddServico .check-elegante{
+  color:#e8edf2;
+}
+/* ===== MOBILE MODAL FULLSCREEN + BOTÃO FIXO ESTÁVEL ===== */
+@media (max-width: 768px){
+
+  /* Modal ocupa a tela toda (sem cortes) */
+  #modalAddServico.modal{
+    padding: 0;
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  #modalAddServico .modal-content{
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    transform: none !important; /* mata qualquer scale no mobile */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* quem rola é o form */
+  }
+
+  /* Cabeçalho da OS pode ficar normal,
+     mas com padding pra não grudar nas bordas */
+  #modalAddServico .os-header{
+    padding: 16px 16px 8px 16px;
+    margin-bottom: 0;
+    flex: 0 0 auto;
+    background: inherit;
+  }
+
+  /* Form é o corpo rolável */
+  #modalAddServico #formAddServico{
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 16px 110px 16px; /* espaço pro botão fixo */
+  }
+
+  /* Fecha no topo direito, sempre visível */
+  #modalAddServico .close-btn{
+    position: fixed;
+    top: 12px;
+    right: 14px;
+    z-index: 2000;
+    background: rgba(255,255,255,0.9);
+    border-radius: 999px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  html[data-theme="dark"] #modalAddServico .close-btn{
+    background: rgba(35,40,50,0.95);
+    color: #e8edf2;
+  }
+
+  /* Botão fica FIXO no rodapé da tela */
+  #modalAddServico .btn-submit{
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(env(safe-area-inset-bottom) + 10px);
+    z-index: 2000;
+
+    width: auto;
+    margin: 0;
+    border-radius: 14px;
+    font-size: 17px;
+    padding: 14px 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+
+  /* barra de fundo suave atrás do botão (opcional, mas ajuda) */
+  #modalAddServico .btn-submit::after{
+    content:"";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(72px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, rgba(255,255,255,0.98), rgba(255,255,255,0));
+    z-index: -1;
+    pointer-events: none;
+  }
+  html[data-theme="dark"] #modalAddServico .btn-submit::after{
+    background: linear-gradient(to top, rgba(27,31,37,0.98), rgba(27,31,37,0));
+  }
+}
+/* ===== FIX DEFINITIVO: CHECKBOXES DA SENHA EM COLUNA ===== */
+#modalAddServico .senha-row{
+  align-items: flex-start;
+  flex-wrap: wrap; /* permite quebrar bonito quando precisar */
+}
+
+/* O label "Senha:" pode ficar normal */
+#modalAddServico .senha-row > label{
+  white-space: normal !important;
+}
+
+/* Container dos checkboxes vira coluna */
+#modalAddServico .senha-checks{
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+
+  margin-left: 0 !important;
+  width: 220px; /* ajuste se quiser mais largo */
+  min-width: 180px;
+}
+
+/* Cada opção ocupa a própria linha */
+#modalAddServico .check-elegante{
+  width: 100%;
+  white-space: normal !important;
+}

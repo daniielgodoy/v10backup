@@ -1,0 +1,31 @@
+2025-10-21  9:05:16 0 [Note] Reading of all Master_info entries succeeded
+2025-10-21  9:05:16 0 [Note] Added new Master_info '' to hash table
+2025-10-21  9:05:16 0 [Note] c:\xampp\mysql\bin\mysqld.exe: ready for connections.
+Version: '10.4.32-MariaDB'  socket: ''  port: 3306  mariadb.org binary distribution
+2025-10-21  9:13:59 8 [ERROR] InnoDB: Page [page id: space=111, page number=0] log sequence number 1394876 is in the future! Current system log sequence number 1171995.
+2025-10-21  9:13:59 8 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.
+2025-10-21  9:13:59 8 [ERROR] InnoDB: Page [page id: space=111, page number=1] log sequence number 1394584 is in the future! Current system log sequence number 1171995.
+2025-10-21  9:13:59 8 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.
+2025-10-21  9:13:59 8 [ERROR] InnoDB: Page [page id: space=126, page number=0] log sequence number 1745427 is in the future! Current system log sequence number 1171995.
+2025-10-21  9:13:59 8 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.
+2025-10-21  9:13:59 8 [ERROR] InnoDB: Page [page id: space=126, page number=3] log sequence number 1744927 is in the future! Current system log sequence number 1171995.
+2025-10-21  9:13:59 8 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.
+2025-10-21  9:13:59 8 [ERROR] InnoDB: Page [page id: space=126, page number=1] log sequence number 1745135 is in the future! Current system log sequence number 1171995.
+2025-10-21  9:13:59 8 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.
+2025-10-21  9:16:19 8 [ERROR] InnoDB: Page [page id: space=122, page number=0] log sequence number 2223186 is in the future! Current system log sequence number 1171995.
+2025-10-21  9:16:19 8 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.
+2025-10-21  9:16:19 8 [ERROR] InnoDB: Page [page id: space=122, page number=1] log sequence number 2223853 is in the future! Current system log sequence number 1171995.
+2025-10-21  9:16:19 8 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.
+2025-10-21  9:16:19 8 [ERROR] InnoDB: Page [page id: space=127, page number=4] log sequence number 3141115 is in the future! Current system log sequence number 1171995.
+2025-10-21  9:16:19 8 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.
+2025-10-21  9:16:19 8 [ERROR] InnoDB: Page [page id: space=127, page number=16] log sequence number 3141115 is in the future! Current system log sequence number 1171995.
+2025-10-21  9:16:19 8 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.
+2025-10-21  9:16:19 8 [ERROR] InnoDB: Page [page id: space=127, page number=1] log sequence number 2859985 is in the future! Current system log sequence number 1171995.
+2025-10-21  9:16:19 8 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.
+2025-10-21  9:16:19 8 [ERROR] InnoDB: Page [page id: space=127, page number=11] log sequence number 2856092 is in the future! Current system log sequence number 1171995.
+2025-10-21  9:16:19 8 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.
+2025-10-21  9:36:45 8 [ERROR] InnoDB: Page [page id: space=126, page number=4] log sequence number 1745427 is in the future! Current system log sequence number 1173094.
+2025-10-21  9:36:45 8 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.
+2025-10-21  9:54:51 31 [Warning] Aborted connection 31 to db: 'v10' user: 'root' host: 'localhost' (Got an error reading communication packets)
+2025-10-21  9:56:12 36 [ERROR] InnoDB: Page [page id: space=127, page number=7] log sequence number 2508546 is in the future! Current system log sequence number 1174192.
+2025-10-21  9:56:12 36 [ERROR] InnoDB: Your database may be corrupt or you may have copied the InnoDB tablespace but not the InnoDB log files. Please refer to https://mariadb.com/kb/en/library/innodb-recovery-modes/ for information about forcing recovery.

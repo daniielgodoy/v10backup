@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teste de Câmera</title>
+  <style>
+    body{font-family:system-ui; padding:16px;}
+    video{width:100%; max-height:60vh; background:#000; border-radius:12px;}
+    button{padding:12px 14px; margin-top:10px;}
+    #msg{margin-top:10px; font-size:14px;}
+  </style>
+</head>
+<body>
+  <h3>Teste de câmera</h3>
+  <video id="v" autoplay playsinline></video>
+  <br>
+  <button id="b">Abrir câmera</button>
+  <div id="msg"></div>
+
+  <script>
+    const v = document.getElementById('v');
+    const msg = document.getElementById('msg');
+
+    document.getElementById('b').onclick = async () => {
+      msg.textContent = "Tentando abrir...";
+      try{
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" },
+          audio: false
+        });
+        v.srcObject = stream;
+        msg.textContent = "Câmera OK ✅";
+      }catch(e){
+        msg.textContent = "Erro: " + (e.name || "") + " - " + (e.message || "");
+      }
+    };
+  </script>
+</body>
+</html>

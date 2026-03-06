@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>Garantia OS #160 — 2 por página (horizontal)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --extra-down: 0mm;
+
+    /* ✅ AJUSTE PRINCIPAL:
+       assinatura do cliente deve ficar ACIMA da linha */
+    --assin-shift: -1.2mm;
+
+    /* ajuste fino opcional para a data */
+    --date-shift: 0mm;
+  }
+
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { width: 297mm; height: 210mm; margin:0; padding:0; background:#fff; }
+
+  .sheet { position: relative; width: 297mm; height: 210mm; overflow: hidden; }
+  .slot {
+    position: absolute; overflow: hidden;
+    width: 148.5mm; height: 210mm;
+  }
+  .slot.s1{ left: 0mm; top: 0mm; }
+  .slot.s2{ left: 148.5mm; top: 0mm; }
+  .fit {
+    position:absolute; left:0; top:0;
+    transform-origin: top left;
+    transform: scale(0.707071);
+    width: 210mm; height: 297mm;
+  }
+
+  .card {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    padding: 20mm 20mm 25mm;
+    background:#ffffff;
+    color:#000000;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
+  .logo{
+    position: absolute;
+    top: 12mm;
+    left: 15mm;
+    width: 25mm;
+    max-height: 20mm;
+    object-fit: contain;
+  }
+
+  .card h1{
+    margin: 10mm 0 12mm;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    color: #d00000;
+    text-transform: uppercase;
+  }
+
+  .info-grid{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom: 10mm;
+    margin-top: -4mm;
+  }
+  
+  .info-grid .col{
+    width: 48%;
+    font-size: 11.5px;
+  }
+  .info-grid p{
+    margin: 0 0 2mm;
+  }
+
+  h2{
+    text-align:center;
+    font-size: 12px;
+    font-weight: bold;
+    color:#d00000;
+    text-transform: uppercase;
+    margin: 4mm 0 3mm;
+  }
+
+  .just{
+    text-align: justify;
+    margin: 0 0 3mm;
+  }
+
+  /* =========================
+     ASSINATURAS LADO A LADO
+     (ÚNICO BLOCO - sem conflitos)
+     ========================= */
+
+  .assinaturas{
+    position: absolute;
+    left: 20mm;
+    right: 20mm;
+    bottom: 22mm;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 12mm;
+    align-items: flex-end;
+  }
+
+  .assin-box{
+    width: 45%;
+    text-align: center;
+    color: #000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .assin-box .assin-img-wrap{
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    height: 18mm;
+    margin: 0 0 1.6mm 0;
+  }
+
+  .assin-box .assin-img-wrap.assin-empty{
+    opacity: 0;
+  }
+
+  /* ✅ Assinatura do cliente acima da linha */
+  .assin-box .assin-img{
+    max-width: 60mm;
+    max-height: 16mm;
+    object-fit: contain;
+
+    transform: translateY(var(--assin-shift));
+
+    -webkit-filter: grayscale(100%) brightness(0) contrast(120%);
+    filter: grayscale(100%) brightness(0) contrast(120%);
+  }
+
+  .assin-box .assin-line{
+    width: 75%;
+    margin: 0;
+    border-top: 1px solid #000;
+    height: 0;
+  }
+
+  .assin-box small{
+    display: block;
+    margin-top: 1.4mm;
+    font-size: 11px;
+    color: #000;
+  }
+
+  /* Data com ajuste fino independente (opcional) */
+  .assin-data-text{
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1;
+
+    transform: translateY(var(--date-shift));
+  }
+
+  @media print {
+    html, body { background:#fff; }
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+          <div class="slot s1">
+        <div class="fit">
+          <div class="card">
+  <!-- DEBUG: colunas de assinatura usadas: garantia_assinatura_dataurl,garantia_assinatura_path,assinatura_garantia_path -->
+      <img class="logo" src="../uploads/print_logos/t5_s5_1764967021.png" alt="Logo">
+  
+  <h1>TERMO DE GARANTIA DE SERVIÇOS E PEÇAS</h1>
+
+  <div class="info-grid">
+    <div class="col col-left">
+      <p><b>Cliente:</b> Daniel</p>
+      <p><b>CPF:</b> 51839043830</p>
+      <p><b>Serviço Executado:</b> Bateria</p>
+      <p><b>Valor total (Pago):</b> R$ 1,00</p>
+    </div>
+    <div class="col col-right">
+      <p><b>Nº OS:</b> 160</p>
+      <p><b>Aparelho:</b> S24</p>
+      <p><b>Data do Serviço:</b> 11/12/2025</p>
+      <p><b>Método de pagamento:</b> pix</p>
+    </div>
+  </div>
+
+  <h2>1. PRAZO DE GARANTIA</h2>
+  <p class="just">
+    Conforme o <b>art. 26, inciso II da Lei nº 8.078/1990 (Código de Defesa do Consumidor)</b>, o prazo de garantia é de
+    <b>90 (noventa) dias corridos</b>. A garantia cobre <b>somente defeitos de fabricação da peça substituída</b>.
+  </p>
+
+  <h2>2. A GARANTIA NÃO SE APLICA EM CASO DE:</h2>
+  <p class="just">
+    <b>1.</b> Queda, impacto, amassado ou rachadura no aparelho;<br>
+    <b>2.</b> Tela trincada, quebrada ou danificada após a troca;<br>
+    <b>3.</b> Troca de vidro — <b>não possui garantia</b>;<br>
+    <b>4.</b> Aparelho com <b>sinais de umidade, água, maresia, suor, vapor ou oxidação</b>;<br>
+    <b>5.</b> Poeira, sujeira, areia, pó ou resíduos internos;<br>
+    <b>6.</b> Abertura do aparelho por terceiros após o serviço realizado;<br>
+    <b>7.</b> Defeitos causados por <b>mau uso</b>, quedas de energia, uso de carregadores paralelos ou cabos danificados;<br>
+    <b>8.</b> Danos causados por <b>aplicativos, atualizações de sistema, software não original ou desbloqueio</b>; Desgaste natural de peças (como bateria, conectores, alto-falantes, botões etc.);<br>
+    <b>9.</b> Peças com <b>selo ou lacre de garantia violado</b>; Problemas diferentes do serviço realizado;<br>
+    <b>10.</b> Falhas resultantes de <b>tentativas de reparo por conta própria</b>;<br>
+    <b>11.</b> Danos por <b>pressão excessiva, torção ou calor</b>;<br>
+    <b>12.</b> Defeitos decorrentes de <b>queda de moto, bicicleta, escada, sofá ou cama</b>.
+  </p>
+
+  <p class="just">
+    O cliente deve apresentar este termo e o comprovante de serviço para qualquer solicitação de garantia. A análise do
+    aparelho será feita pela assistência técnica, com prazo de até <b>30 dias</b>, conforme <b>art. 18, §1º</b>; caso seja constatado
+    mau uso, o reparo será cobrado normalmente; A garantia é <b>intransferível</b> e válida apenas para o serviço e peça descritos
+    neste documento.
+  </p>
+
+  <h2>4. RESPONSABILIDADES</h2>
+  <p class="just">
+    A loja se responsabiliza apenas pelo serviço executado e/ou peça substituída; não nos responsabilizamos por
+    <b>dados, chips, capinhas, películas ou acessórios</b> deixados junto ao aparelho; após
+    <b>30 dias do aviso de conclusão do serviço</b>, a loja não se responsabiliza por
+    <b>aparelhos não retirados</b>.
+  </p>
+
+  <!-- ASSINATURAS LADO A LADO -->
+  <div class="assinaturas">
+
+    <!-- Assinatura do cliente (GARANTIA) -->
+    <div class="assin-box">
+              <div class="assin-img-wrap">
+          <img src="data:image/png;base64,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" alt="Assinatura do cliente" class="assin-img">
+        </div>
+      
+      <div class="assin-line"></div>
+      <small>Assinatura do cliente</small>
+    </div>
+
+    <!-- Data de retirada -->
+    <div class="assin-box assin-box-data">
+      <div class="assin-img-wrap">
+        <span class="assin-data-text">11/12/2025 10:04:36</span>
+      </div>
+
+      <div class="assin-line"></div>
+      <small>Data de retirada</small>
+    </div>
+
+  </div>
+</div>
+        </div>
+      </div>
+          <div class="slot s2">
+        <div class="fit">
+          <div class="card">
+  <!-- DEBUG: colunas de assinatura usadas: garantia_assinatura_dataurl,garantia_assinatura_path,assinatura_garantia_path -->
+      <img class="logo" src="../uploads/print_logos/t5_s5_1764967021.png" alt="Logo">
+  
+  <h1>TERMO DE GARANTIA DE SERVIÇOS E PEÇAS</h1>
+
+  <div class="info-grid">
+    <div class="col col-left">
+      <p><b>Cliente:</b> Daniel</p>
+      <p><b>CPF:</b> 51839043830</p>
+      <p><b>Serviço Executado:</b> Bateria</p>
+      <p><b>Valor total (Pago):</b> R$ 1,00</p>
+    </div>
+    <div class="col col-right">
+      <p><b>Nº OS:</b> 160</p>
+      <p><b>Aparelho:</b> S24</p>
+      <p><b>Data do Serviço:</b> 11/12/2025</p>
+      <p><b>Método de pagamento:</b> pix</p>
+    </div>
+  </div>
+
+  <h2>1. PRAZO DE GARANTIA</h2>
+  <p class="just">
+    Conforme o <b>art. 26, inciso II da Lei nº 8.078/1990 (Código de Defesa do Consumidor)</b>, o prazo de garantia é de
+    <b>90 (noventa) dias corridos</b>. A garantia cobre <b>somente defeitos de fabricação da peça substituída</b>.
+  </p>
+
+  <h2>2. A GARANTIA NÃO SE APLICA EM CASO DE:</h2>
+  <p class="just">
+    <b>1.</b> Queda, impacto, amassado ou rachadura no aparelho;<br>
+    <b>2.</b> Tela trincada, quebrada ou danificada após a troca;<br>
+    <b>3.</b> Troca de vidro — <b>não possui garantia</b>;<br>
+    <b>4.</b> Aparelho com <b>sinais de umidade, água, maresia, suor, vapor ou oxidação</b>;<br>
+    <b>5.</b> Poeira, sujeira, areia, pó ou resíduos internos;<br>
+    <b>6.</b> Abertura do aparelho por terceiros após o serviço realizado;<br>
+    <b>7.</b> Defeitos causados por <b>mau uso</b>, quedas de energia, uso de carregadores paralelos ou cabos danificados;<br>
+    <b>8.</b> Danos causados por <b>aplicativos, atualizações de sistema, software não original ou desbloqueio</b>; Desgaste natural de peças (como bateria, conectores, alto-falantes, botões etc.);<br>
+    <b>9.</b> Peças com <b>selo ou lacre de garantia violado</b>; Problemas diferentes do serviço realizado;<br>
+    <b>10.</b> Falhas resultantes de <b>tentativas de reparo por conta própria</b>;<br>
+    <b>11.</b> Danos por <b>pressão excessiva, torção ou calor</b>;<br>
+    <b>12.</b> Defeitos decorrentes de <b>queda de moto, bicicleta, escada, sofá ou cama</b>.
+  </p>
+
+  <p class="just">
+    O cliente deve apresentar este termo e o comprovante de serviço para qualquer solicitação de garantia. A análise do
+    aparelho será feita pela assistência técnica, com prazo de até <b>30 dias</b>, conforme <b>art. 18, §1º</b>; caso seja constatado
+    mau uso, o reparo será cobrado normalmente; A garantia é <b>intransferível</b> e válida apenas para o serviço e peça descritos
+    neste documento.
+  </p>
+
+  <h2>4. RESPONSABILIDADES</h2>
+  <p class="just">
+    A loja se responsabiliza apenas pelo serviço executado e/ou peça substituída; não nos responsabilizamos por
+    <b>dados, chips, capinhas, películas ou acessórios</b> deixados junto ao aparelho; após
+    <b>30 dias do aviso de conclusão do serviço</b>, a loja não se responsabiliza por
+    <b>aparelhos não retirados</b>.
+  </p>
+
+  <!-- ASSINATURAS LADO A LADO -->
+  <div class="assinaturas">
+
+    <!-- Assinatura do cliente (GARANTIA) -->
+    <div class="assin-box">
+              <div class="assin-img-wrap">
+          <img src="data:image/png;base64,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" alt="Assinatura do cliente" class="assin-img">
+        </div>
+      
+      <div class="assin-line"></div>
+      <small>Assinatura do cliente</small>
+    </div>
+
+    <!-- Data de retirada -->
+    <div class="assin-box assin-box-data">
+      <div class="assin-img-wrap">
+        <span class="assin-data-text">11/12/2025 10:04:36</span>
+      </div>
+
+      <div class="assin-line"></div>
+      <small>Data de retirada</small>
+    </div>
+
+  </div>
+</div>
+        </div>
+      </div>
+      </div>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>Garantia OS #10 — 2 por página (vertical)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --extra-down: 8mm;
+  }
+
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { width: 210mm; height: 297mm; margin:0; padding:0; background:#fff; }
+
+  .sheet { position: relative; width: 210mm; height: 297mm; overflow: hidden; }
+  .slot {
+    position: absolute; overflow: hidden;
+    width: 105mm; height: 297mm;
+  }
+  .slot.s1{ left: 0mm; top: 0mm; }
+  .slot.s2{ left: 105mm; top: 0mm; }
+  .fit {
+    position:absolute; left:0; top:0;
+    transform-origin: top left;
+    transform: scale(0.500000);
+    width: 210mm; height: 297mm;
+  }
+
+  .card {
+    position: relative;
+    width: 210mm; height: 297mm;
+    padding: 12mm 12mm 10mm;
+    background:#fff; color:#0f172a;
+    font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;
+  }
+
+  .card .logo{
+    position: absolute;
+    top: 7mm;
+    left: 7mm;
+    width: 40mm;
+    max-height: 18mm;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.95;
+    filter: drop-shadow(0 0.8mm 0.8mm rgba(0,0,0,0.10));
+  }
+
+  .card h1 {
+    border:1px solid #cfd9ff;
+    margin:0 auto 10px;
+    text-align:center;
+    width: 60%;
+    border-radius:100px;
+    background: #cfd9ff;
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  .card h1 span{
+    font-size: 16px;
+    font-weight: 600;
+    margin-left: 6px;
+  }
+
+  .sub{
+    text-align:center;
+    font-size:13.5px;
+    color:#475569;
+    line-height:1.4;
+    margin-bottom:12px;
+  }
+
+  .grid-3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px; }
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+
+  .grid-3 .val{ background:#f3cfce; }
+  .grid-2 .val{ background:#dcffff; }
+  .val.long{ min-height:90px; background:#daefdc; }
+
+  .mt8{ margin-top:9px; }
+  .field{ display:flex; flex-direction:column; gap:4px; }
+  .lbl{ font-size:12px; color:#2e3a4b; }
+  .val{
+    border:1px solid #cfd7e6; padding:11px 12px;
+    border-radius:10px; font-size:13.5px; color:#0b1220; min-height:38px;
+    display:flex; align-items:flex-start;
+  }
+
+  .val[contenteditable="true"]{
+    outline:none;
+    cursor:text;
+  }
+  .val[contenteditable="true"]:focus{
+    box-shadow:0 0 0 1px #3b82f6;
+  }
+
+  .notice{
+    margin-top:7px;
+    color:#64748b;
+    font-size:11px;
+    text-align:center;
+    line-height:1.4;
+  }
+
+  .assin{
+    margin-top: calc(18mm + var(--extra-down));
+    text-align:center; color:#0f172a;
+  }
+  .assin::before{
+    content:""; display:block;
+    border-top:1px solid #94a3b8;
+    margin:18px auto 6px;
+    width:65%;
+  }
+  .assin small{ color:#64748b; font-size:12px; }
+
+  @media print {
+    html, body { background:#fff; }
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+          <div class="slot s1">
+        <div class="fit">
+          <div class="card">
+      <img class="logo" src="../uploads/print_logos/t4_s4_1764865752.png" alt="Logo">
+  
+  <h1>Termo de Garantia <span>#10</span></h1>
+
+  <div class="sub">
+    Este termo comprova a garantia do serviço prestado, conforme condições abaixo.
+    Data de emissão: <b>04/12/2025</b> às <b>16:23</b>.
+  </div>
+
+  <div class="grid-3">
+    <div class="field">
+      <div class="lbl">Cliente:</div>
+      <div class="val" contenteditable="true">Daniel</div>
+    </div>
+    <div class="field">
+      <div class="lbl">Telefone:</div>
+      <div class="val" contenteditable="true">12992438547</div>
+    </div>
+    <div class="field">
+      <div class="lbl">CPF:</div>
+      <div class="val" contenteditable="true">51839043830</div>
+    </div>
+  </div>
+
+  <div class="grid-3 mt8">
+    <div class="field">
+      <div class="lbl">OS Nº:</div>
+      <div class="val" contenteditable="true">#10</div>
+    </div>
+    <div class="field">
+      <div class="lbl">Modelo do aparelho:</div>
+      <div class="val" contenteditable="true">S24</div>
+    </div>
+    <div class="field">
+      <div class="lbl">Valor pago:</div>
+      <div class="val" contenteditable="true">R$ 1,00</div>
+    </div>
+  </div>
+
+  <div class="grid-2 mt8">
+    <div class="field">
+      <div class="lbl">Prazo de garantia (dias):</div>
+      <div class="val" contenteditable="true">90</div>
+    </div>
+    <div class="field">
+      <div class="lbl">Serviço realizado (opcional):</div>
+      <div class="val" contenteditable="true">Tela</div>
+    </div>
+  </div>
+
+  <div class="field mt8">
+    <div class="lbl">Texto do termo de garantia (editável):</div>
+    <div class="val long garantia-body" contenteditable="true">
+      TERMO DE GARANTIA<br />
+<br />
+Cliente: Daniel<br />
+Aparelho: S24<br />
+OS: #10<br />
+Data da retirada: 04/12/2025<br />
+Prazo de garantia: 90 dias<br />
+<br />
+1) A garantia é válida apenas para o serviço realizado e descrito na OS.<br />
+2) Danos por queda, impacto, oxidação, umidade ou mau uso não são cobertos.<br />
+3) Qualquer intervenção de terceiros cancela imediatamente a garantia.<br />
+4) É obrigatória a apresentação deste termo ou do número da OS para acionar a garantia.<br />
+<br />
+Assinatura do cliente: ______________________________    </div>
+  </div>
+
+  <div class="notice">
+    Você pode ajustar qualquer campo acima antes de imprimir ou salvar.
+  </div>
+
+  <div class="assin"><small>Assinatura do cliente</small></div>
+</div>
+        </div>
+      </div>
+          <div class="slot s2">
+        <div class="fit">
+          <div class="card">
+      <img class="logo" src="../uploads/print_logos/t4_s4_1764865752.png" alt="Logo">
+  
+  <h1>Termo de Garantia <span>#10</span></h1>
+
+  <div class="sub">
+    Este termo comprova a garantia do serviço prestado, conforme condições abaixo.
+    Data de emissão: <b>04/12/2025</b> às <b>16:23</b>.
+  </div>
+
+  <div class="grid-3">
+    <div class="field">
+      <div class="lbl">Cliente:</div>
+      <div class="val" contenteditable="true">Daniel</div>
+    </div>
+    <div class="field">
+      <div class="lbl">Telefone:</div>
+      <div class="val" contenteditable="true">12992438547</div>
+    </div>
+    <div class="field">
+      <div class="lbl">CPF:</div>
+      <div class="val" contenteditable="true">51839043830</div>
+    </div>
+  </div>
+
+  <div class="grid-3 mt8">
+    <div class="field">
+      <div class="lbl">OS Nº:</div>
+      <div class="val" contenteditable="true">#10</div>
+    </div>
+    <div class="field">
+      <div class="lbl">Modelo do aparelho:</div>
+      <div class="val" contenteditable="true">S24</div>
+    </div>
+    <div class="field">
+      <div class="lbl">Valor pago:</div>
+      <div class="val" contenteditable="true">R$ 1,00</div>
+    </div>
+  </div>
+
+  <div class="grid-2 mt8">
+    <div class="field">
+      <div class="lbl">Prazo de garantia (dias):</div>
+      <div class="val" contenteditable="true">90</div>
+    </div>
+    <div class="field">
+      <div class="lbl">Serviço realizado (opcional):</div>
+      <div class="val" contenteditable="true">Tela</div>
+    </div>
+  </div>
+
+  <div class="field mt8">
+    <div class="lbl">Texto do termo de garantia (editável):</div>
+    <div class="val long garantia-body" contenteditable="true">
+      TERMO DE GARANTIA<br />
+<br />
+Cliente: Daniel<br />
+Aparelho: S24<br />
+OS: #10<br />
+Data da retirada: 04/12/2025<br />
+Prazo de garantia: 90 dias<br />
+<br />
+1) A garantia é válida apenas para o serviço realizado e descrito na OS.<br />
+2) Danos por queda, impacto, oxidação, umidade ou mau uso não são cobertos.<br />
+3) Qualquer intervenção de terceiros cancela imediatamente a garantia.<br />
+4) É obrigatória a apresentação deste termo ou do número da OS para acionar a garantia.<br />
+<br />
+Assinatura do cliente: ______________________________    </div>
+  </div>
+
+  <div class="notice">
+    Você pode ajustar qualquer campo acima antes de imprimir ou salvar.
+  </div>
+
+  <div class="assin"><small>Assinatura do cliente</small></div>
+</div>
+        </div>
+      </div>
+      </div>
+
+</body>
+</html>

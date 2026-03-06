@@ -1,0 +1,6 @@
+[2025-12-10 11:00:10] [WA] Trigger status=aguardando_retirada old=aguardando_retirada os=133 tenant=5 shop_tpl=5 notify_auto=1
+[2025-12-10 11:00:10] [WA][5/5] OK envio → 551292438547 device=e5-l5
+[2025-12-10 11:00:21] [WA] Trigger status=aguardando_retirada old=pendente os=133 tenant=5 shop_tpl=5 notify_auto=1
+[2025-12-10 11:00:22] [WA][5/5] OK envio → 551292438547 device=e5-l5
+[2025-12-10 11:00:42] [WA] Trigger status=aguardando_retirada old=aguardando_retirada os=133 tenant=5 shop_tpl=5 notify_auto=1
+[2025-12-10 11:00:42] [WA][5/5] OK envio → 551292438547 device=e5-l5

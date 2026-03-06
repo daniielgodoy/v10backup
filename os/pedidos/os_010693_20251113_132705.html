@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>OS #10693</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    @page { size: A4; margin: 8mm; } /* margem menor para caber 2 */
+    :root{
+      --gap-mm: 6mm;     /* espaço entre as duas cópias */
+      --radius: 14px;
+      --pad-mm: 8mm;     /* padding interno do cartão (reduzido) */
+      --font-base: 11px; /* base menor para caber 2 por página */
+      --font-val: 11.5px;
+      --font-h1: 18px;
+    }
+    *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    html,body{ margin:0; padding:0; background:#fff; color:#0f172a; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif; font-size:var(--font-base); }
+
+    /* Uma folha (A4) com 1 ou 2 tickets empilhados */
+    .sheet{
+      display:grid;
+      grid-template-rows: 1fr;
+      gap: var(--gap-mm);
+    }
+    .sheet.per-2 { grid-template-rows: 1fr 1fr; }
+
+    .ticket{ break-inside: avoid; page-break-inside: avoid; }
+    .modal{
+      background:#fff; border:1px solid #d9e2ef; border-radius:var(--radius);
+      box-shadow:0 6px 18px rgba(0,0,0,.05);
+      padding: var(--pad-mm);
+    }
+
+    .head{ text-align:center; margin-bottom: 4px; }
+    .badge{
+      display:inline-block; padding:4px 10px; border-radius:10px;
+      background:#e6edff; color:#243ea6; font-weight:700; font-size:11.5px;
+      border:1px solid #cfd9ff; margin:0 auto 4px;
+    }
+    h1{ font-size:var(--font-h1); font-weight:800; text-align:center; margin:2px 0 4px; }
+    .sub{ text-align:center; font-size:10.5px; color:#475569; line-height:1.3; margin-bottom:8px; }
+
+    .grid-3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; }
+    .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .mt8{ margin-top:6px; }
+    .field{ display:flex; flex-direction:column; gap:3px; }
+    .lbl{ font-size:10px; color:#2e3a4b; }
+
+    .val{
+      border:1px solid #cfd7e6; background:#eef2f7; padding:7px 8px;
+      border-radius:9px; font-size:var(--font-val); color:#0b1220; min-height:30px;
+      display:flex; align-items:center;
+    }
+    .val.obs{ min-height:56px; } /* menor que antes */
+
+    .pay{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:6px; }
+    .pay .lbl{ display:flex; align-items:center; gap:6px; }
+    .tick{ width:10px; height:10px; border-radius:3px; background:#16a34a; display:inline-block; }
+
+    /* Senha padrão reduzida */
+    .senha-row{ display:grid; grid-template-columns: 90px 1fr auto; gap:8px; align-items:end; margin-top:6px; }
+    .padlock{
+      width:90px; height:90px; border:1px solid #cfd7e6; background:#eef2f7; border-radius:9px;
+      display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:6px; padding:6px;
+      min-width:90px; min-height:90px;
+    }
+    .dot{ border:1px dashed #94a3b8; border-radius:6px; position:relative; display:flex; align-items:center; justify-content:center; }
+    .ball{
+      width:18px; height:18px; border-radius:50%; background:#0f172a; color:#fff; font-size:11px;
+      display:flex; align-items:center; justify-content:center; font-weight:700;
+    }
+
+    .checks{ display:flex; align-items:center; gap:10px; margin-bottom:4px; white-space:nowrap; }
+    .check{
+      width:12px; height:12px; border:1px solid #94a3b8; border-radius:3px; display:inline-block; position:relative; background:#fff;
+    }
+    .check.on{
+      background:#2c4de2; border-color:#2c4de2;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .check.on::after{
+      content:""; position:absolute; left:2px; top:0px; width:6px; height:9px;
+      border:2px solid #0f172a; border-top:none; border-left:none; transform:rotate(45deg);
+    }
+    .checklbl{ font-size:11px; color:#0f172a; display:flex; align-items:center; gap:6px; }
+
+    .warn{ margin-top:6px; text-align:center; color:#b91c1c; font-weight:700; font-size:11px; }
+    .notice{ margin-top:4px; color:#64748b; font-size:10px; text-align:center; line-height:1.35; }
+
+    /* Assinatura mais baixa, mas compacta para caber 2 */
+    .assin{ margin-top:12mm; text-align:center; color:#0f172a; }
+    .assin::before{ content:""; display:block; border-top:1px solid #94a3b8; margin:16px auto 4px; width:65%; }
+    .assin small{ color:#64748b; font-size:10px }
+
+    @media print {
+      html,body{ background:#fff; }
+      .modal{ box-shadow:none; border:1px solid #d9e2ef; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet per-2">
+      <div class="ticket">
+    <div class="modal">
+      <div class="head">
+        <span class="badge">Ordem Nº 10693 ______</span>
+        <h1>Ordem de Serviço</h1>
+        <div class="sub">
+          Fica neste ato o cliente responsável civil e criminalmente pela procedência do aparelho.
+          Não nos responsabilizamos por cartões ou chips deixados no aparelho.
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field"><div class="lbl">Nome</div><div class="val">Daniel Godoy</div></div>
+        <div class="field"><div class="lbl">Telefone</div><div class="val">12992438547</div></div>
+        <div class="field"><div class="lbl">CPF</div><div class="val">51839043830</div></div>
+      </div>
+
+      <div class="grid-2 mt8">
+        <div class="field"><div class="lbl">CEP</div><div class="val">12522-530</div></div>
+        <div class="field"><div class="lbl">Logradouro</div><div class="val">Rua Lima Barreto</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><div class="lbl">Número</div><div class="val">22</div></div>
+        <div class="field"><div class="lbl">Bairro</div><div class="val">Vila Bela</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><div class="lbl">Cidade</div><div class="val">Guaratinguetá</div></div>
+        <div class="field"><div class="lbl">UF</div><div class="val">SP</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><div class="lbl">Modelo</div><div class="val">S24</div></div>
+        <div class="field"><div class="lbl">Serviço</div><div class="val">Tela</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><div class="lbl">Entrada</div><div class="val">12/11/2025</div></div>
+        <div class="field"><div class="lbl">Hora</div><div class="val">16:51:00</div></div>
+      </div>
+
+      <div class="field mt8">
+        <div class="lbl">Observações</div>
+        <div class="val obs"></div>
+      </div>
+
+      <div class="pay">
+        <div class="field">
+          <div class="lbl"><span class="tick"></span> Dinheiro / Pix (R$)</div>
+          <div class="val">0,00</div>
+        </div>
+        <div class="field">
+          <div class="lbl">💳 Cartão (R$)</div>
+          <div class="val">0,00</div>
+        </div>
+      </div>
+
+      <div class="senha-row">
+        <div class="field">
+          <div class="lbl">Senha padrão</div>
+          <div class="padlock">
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                      </div>
+        </div>
+        <div class="field">
+          <div class="lbl">Senha escrita</div>
+          <div class="val"></div>
+        </div>
+        <div class="checks">
+          <span class="check on"></span><span class="checklbl">Pagamento na retirada</span>
+          <span class="check"></span><span class="checklbl">Pagamento na entrada</span>
+        </div>
+      </div>
+
+      <div class="warn">Aparelho só será liberado mediante apresentação desta ordem de serviço.</div>
+      <div class="notice">
+        Não retirado em 30 dias após conclusão: multa de 1% ao dia sobre o valor do serviço (Art. 408, CC).
+      </div>
+
+      <div class="assin"><small>Assinatura do cliente</small></div>
+    </div>
+  </div>
+  <div class="ticket">
+    <div class="modal">
+      <div class="head">
+        <span class="badge">Ordem Nº 10693 ______</span>
+        <h1>Ordem de Serviço</h1>
+        <div class="sub">
+          Fica neste ato o cliente responsável civil e criminalmente pela procedência do aparelho.
+          Não nos responsabilizamos por cartões ou chips deixados no aparelho.
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field"><div class="lbl">Nome</div><div class="val">Daniel Godoy</div></div>
+        <div class="field"><div class="lbl">Telefone</div><div class="val">12992438547</div></div>
+        <div class="field"><div class="lbl">CPF</div><div class="val">51839043830</div></div>
+      </div>
+
+      <div class="grid-2 mt8">
+        <div class="field"><div class="lbl">CEP</div><div class="val">12522-530</div></div>
+        <div class="field"><div class="lbl">Logradouro</div><div class="val">Rua Lima Barreto</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><div class="lbl">Número</div><div class="val">22</div></div>
+        <div class="field"><div class="lbl">Bairro</div><div class="val">Vila Bela</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><div class="lbl">Cidade</div><div class="val">Guaratinguetá</div></div>
+        <div class="field"><div class="lbl">UF</div><div class="val">SP</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><div class="lbl">Modelo</div><div class="val">S24</div></div>
+        <div class="field"><div class="lbl">Serviço</div><div class="val">Tela</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><div class="lbl">Entrada</div><div class="val">12/11/2025</div></div>
+        <div class="field"><div class="lbl">Hora</div><div class="val">16:51:00</div></div>
+      </div>
+
+      <div class="field mt8">
+        <div class="lbl">Observações</div>
+        <div class="val obs"></div>
+      </div>
+
+      <div class="pay">
+        <div class="field">
+          <div class="lbl"><span class="tick"></span> Dinheiro / Pix (R$)</div>
+          <div class="val">0,00</div>
+        </div>
+        <div class="field">
+          <div class="lbl">💳 Cartão (R$)</div>
+          <div class="val">0,00</div>
+        </div>
+      </div>
+
+      <div class="senha-row">
+        <div class="field">
+          <div class="lbl">Senha padrão</div>
+          <div class="padlock">
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                          <div class="dot"></div>
+                      </div>
+        </div>
+        <div class="field">
+          <div class="lbl">Senha escrita</div>
+          <div class="val"></div>
+        </div>
+        <div class="checks">
+          <span class="check on"></span><span class="checklbl">Pagamento na retirada</span>
+          <span class="check"></span><span class="checklbl">Pagamento na entrada</span>
+        </div>
+      </div>
+
+      <div class="warn">Aparelho só será liberado mediante apresentação desta ordem de serviço.</div>
+      <div class="notice">
+        Não retirado em 30 dias após conclusão: multa de 1% ao dia sobre o valor do serviço (Art. 408, CC).
+      </div>
+
+      <div class="assin"><small>Assinatura do cliente</small></div>
+    </div>
+  </div>
+  </div>
+
+</body>
+</html>
